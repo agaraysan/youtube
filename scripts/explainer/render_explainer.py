@@ -736,7 +736,7 @@ def main(spec, out_dir, fast=False):
     if cap and out.stat().st_size > cap * 1e6:
         dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(out)],
                                    capture_output=True, text=True).stdout)
-        vbr = int((cap * 0.94 * 8e6) / dur - 128e3)  # 余裕6%、音声128k
+        vbr = int((cap * 0.92 * 8e6) / dur - 128e3)  # 余裕6%、音声128k
         small = tmp / "small.mp4"
         base = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(out), "-c:v", "libx264", "-preset", "slow", "-b:v", str(vbr),
                 "-pix_fmt", "yuv420p", "-passlogfile", str(tmp / "pass")]
