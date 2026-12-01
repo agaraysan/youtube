@@ -72,7 +72,13 @@ def main():
     ep = json.loads(spec.read_text(encoding="utf-8"))
     chf = outdir / f"{ep['id']}.chapters.json"
     chapters = json.loads(chf.read_text()) if chf.exists() else []
-    txt = f"タイトル:\n{ep['meta']['title']}\n\n説明:\n{description(ep, chapters)}\n\nタグ:\n{', '.join(ep['meta'].get('tags', []))}\n"
+    vertical = ep["size"][0] < ep["size"][1]
+    form = "ショート（縦長）" if vertical else "通常の動画（横長）"
+    if not vertical:
+        form += f"\nサムネイル：{ep['id']}_thumb.jpg"
+    txt = (f"タイトル：\n{ep['meta']['title']}\n\n説明文：\n{description(ep, chapters)}\n\n"
+           f"タグ：\n{', '.join(ep['meta'].get('tags', []))}\n\n形式：{form}\n"
+           "アップロード時の設定：「改変または合成されたコンテンツ」は「いいえ」（図表とAIの読み上げ音声のみで、実在の人物や出来事に見える合成映像はないため）\n")
     (outdir / f"{ep['id']}.txt").write_text(txt, encoding="utf-8")
     if ep.get("thumb"):
         thumb(ep, outdir / f"{ep['id']}_thumb.jpg")

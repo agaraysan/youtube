@@ -85,7 +85,10 @@ def plain(s):
 NO_HEAD = set("、。，．・：；！？」』）】〉ー～ぁぃぅぇぉっゃゅょァィゥェォッャュョ%％")
 
 
-def wrap(s, size, w, maxw):
+SOFT_HEAD = set("はがをにでもへとの")  # 行の頭にあると読みにくい助詞（そろえる時だけ避ける）
+
+
+def wrap(s, size, w, maxw, soft=False):
     """文字の幅で折り返す（行頭に句読点が来ないようにする）。{} の強調は行をまたいでも保つ。"""
     lines = []
     for para in s.split("\n"):
@@ -95,7 +98,8 @@ def wrap(s, size, w, maxw):
             trial = cur + ch
             prev = plain(cur)[-1:] if cur else ""
             glued = prev and (prev in "0123456789,.$" or (prev in "ドポユカ" and ch in "ルンーナ"))
-            if ch not in "{}" and cur and f.getlength(plain(trial)) > maxw and ch not in NO_HEAD and not glued:
+            if ch not in "{}" and cur and f.getlength(plain(trial)) > maxw and ch not in NO_HEAD and not glued \
+                    and not (soft and ch in SOFT_HEAD and prev not in "、。"):
                 lines.append(cur + ("}" if acc_open else ""))
                 cur = ("{" if acc_open else "") + ch
             else:
@@ -119,8 +123,9 @@ def wrap_bal(s, size, w, maxw):
     total = font(size, w).getlength(plain(s))
     lo = total / n
     for k in range(40):
-        trial = wrap(s, size, w, lo * (1 + 0.025 * k))
-        if len(trial) <= n:
+        trial = wrap(s, size, w, lo * (1 + 0.025 * k), soft=True)
+        f = font(size, w)
+        if len(trial) <= n and all(f.getlength(plain(l)) <= maxw for l in trial):
             return trial
     return ls
 
@@ -547,8 +552,9 @@ def draw_table(ctx, look, sc, T, times):
         hl = code == sc.get("highlight", "jp")
         ctx.rrect(look.left, y, tw, rh - 10, 12, fill=PALE_RED if hl else WHITE, outline=RED if hl else None, width=3 if hl else 0, a=pr)
         cy = y + (rh - 10) / 2
-        ctx.flag(code, xs[0] + 26, cy, min(54, rh * 0.55), "lm", pr)
-        ctx.text(xs[0] + 112, cy, r[1], 40, INK, "bold", "lm", a=pr)
+        if code:
+            ctx.flag(code, xs[0] + 26, cy, min(54, rh * 0.55), "lm", pr)
+        ctx.text(xs[0] + (112 if code else 30), cy, r[1], 40, INK, "bold", "lm", a=pr)
         for j, cell in enumerate(r[2:], start=1):
             ctx.text((xs[j] + xs[j + 1]) / 2, cy, cell, 42, RED if hl else INK, "black" if j == 1 else "bold", "mm", a=pr)
 
