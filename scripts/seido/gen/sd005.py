@@ -119,11 +119,8 @@ save(main_ep("sd005_furusato", "ふるさと納税", "you_are_the_only", S,
              ["ふるさと納税", "全体で{863億円}赤字？"], ["jp", "kr"], scenes))
 
 short = [
-    {"type": "flow", "heading": "ふるさと納税 2024年度（自治体全体）", "source": "jcast", "instant": True, "lead": 0.25, "items": [
-        {"label": "寄付の総額", "value": "1兆2,728億円", "at": 0},
-        {"label": "住民税が減った分", "value": "約7,688億円", "at": 0},
-        {"label": "返礼品・手数料など", "value": "約5,901億円", "at": 0},
-        {"label": "差し引き", "value": "約863億円の赤字", "hl": True, "at": 1}],
+    {"type": "big", "pre": "ふるさと納税、自治体全体で見ると（2024年度）", "value": 863, "unit": "億円の赤字", "at": 0,
+     "sub": "寄付は過去最大の1兆2,728億円なのに", "source": "jcast", "instant": True, "lead": 0.25,
      "say": ["ふるさと納税の寄付は、過去最大の1兆2,728億円。",
              "でも、住民税が減った分と、返礼品や手数料などの経費を引くと、自治体全体では、約863億円の赤字です。"]},
     {"type": "big", "pre": "仲介サイトへの手数料", "value": 1379, "unit": "億円", "at": 0, "sub": "2024年度", "source": "jcast",
