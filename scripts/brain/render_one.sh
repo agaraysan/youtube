@@ -13,4 +13,5 @@ imgs=$(python3 scripts/brain/assets_of.py "$f" 2>/dev/null)
 h=$( (cat "$f" scripts/brain/RENDER_VERSION scripts/render/*.py; echo "$imgs") | sha1sum | cut -c1-12)
 old=$(cat "$out/$id.hash" 2>/dev/null)
 if [ "$old" = "$h" ]; then echo "skip $id"; exit 0; fi
-if python3 "$prog" "$f" "$out" > "pv/log_$id.txt" 2>&1; then echo "$h" > "$out/$id.hash"; echo "done $id"; else echo "FAILED $id: $(tail -1 pv/log_$id.txt)"; fi
+# 声の取得などで止まったときに台ごと止まらないよう、1本40分で打ち切る（次の実行でやり直す）
+if timeout 2400 python3 "$prog" "$f" "$out" > "pv/log_$id.txt" 2>&1; then echo "$h" > "$out/$id.hash"; echo "done $id"; else echo "FAILED $id: $(tail -1 pv/log_$id.txt)"; fi
