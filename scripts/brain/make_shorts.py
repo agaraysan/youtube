@@ -46,9 +46,9 @@ def make(ep, n):
         base.update(q="文字の「色」を答えて！", voice_q="文字の色は？読んじゃだめ！", voice_a=f"正解は、{ans}！", answer_note=f"正解は「{ans}」", think=4)
     elif q.get("emoji"):
         base.update(q="このかげ、なんだ？", voice_q="このかげ、なんだかわかる？", voice_a=f"正解は、{ans}！", answer_note=f"正解は「{ans}」", think=5)
-    elif st in ("fish", "veg"):
+    elif st in ("fish", "veg") or (q.get("ruby") and not q.get("hl")):
         base.update(q="この漢字、読める？", voice_q="この漢字、読めるかな？", voice_a=f"正解は、{ans}！", answer_note=f"正解は「{ans}」")
-    elif st in ("yoji", "proverb"):
+    elif st in ("yoji", "proverb") or q.get("hl"):
         word = "漢字" if st == "yoji" else "言葉"
         base.update(q=f"□に入る{word}は？", voice_q=f"四角に入る{word}は、どれ？", voice_a=f"正解は、{q.get('ruby', ans)}！",
                     answer_note=f"正解：{q.get('big_answer', ans)}")

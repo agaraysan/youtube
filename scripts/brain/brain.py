@@ -28,7 +28,8 @@ import render as R  # noqa: E402
 R.ACCENT.update({"kanji": (196, 52, 52), "trivia": (44, 120, 200), "proverb": (120, 84, 170), "showa": (176, 104, 40),
                  "memory": (0, 150, 136), "calc": (230, 110, 30), "fish": (30, 110, 170),
                  "yoji": (150, 60, 90), "veg": (60, 140, 60), "pref": (40, 100, 180), "color": (90, 90, 110), "shadow": (70, 70, 150),
-                 "number": (210, 90, 40), "antonym": (70, 120, 160), "mushikui": (200, 80, 60), "count": (40, 150, 90)})
+                 "number": (210, 90, 40), "antonym": (70, 120, 160), "mushikui": (200, 80, 60), "count": (40, 150, 90),
+                 "xmas": (178, 34, 52), "newyear": (196, 40, 40), "winter": (50, 110, 170)})
 for _k in ("proverb", "showa", "fish", "yoji", "veg", "pref"):
     R.BGM.STYLES.setdefault(_k, R.BGM.STYLES["riddle"])
 for _k in ("memory", "calc", "color", "shadow", "number", "mushikui", "count"):
@@ -45,7 +46,8 @@ LIVELY = ["little_fish", "estela", "wager_with_angels"]
 BGM_FIRST = {"kanji": "valley_drive", "proverb": "you_are_the_only", "yoji": "cruise", "fish": "valley_drive",
              "veg": "you_are_the_only", "antonym": "cruise", "pref": "cruise", "showa": "valley_drive", "trivia": "you_are_the_only",
              "calc": "little_fish", "mushikui": "estela", "count": "little_fish", "memory": "estela", "shadow": "wager_with_angels",
-             "color": "wager_with_angels", "number": "estela", "wordsearch": "you_are_the_only", "kotoba_ate": "cruise"}
+             "color": "wager_with_angels", "number": "estela", "wordsearch": "you_are_the_only", "kotoba_ate": "cruise",
+             "xmas": "wager_with_angels", "newyear": "valley_drive", "winter": "estela"}
 LOUDNESS = -18  # 動画全体の大きさ（LUFS）。render.py の -16 より少し控えめ
 BGM_VOLUME = 0.22  # 曲は -20 LUFS にそろえてから、この倍率で小さめに入れる（声の間はさらに下がる）
 _make, _save = R.BGM.make, R.BGM.save
