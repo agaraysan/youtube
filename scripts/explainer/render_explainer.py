@@ -11,7 +11,7 @@ explainer/<id>.json の形
 声は explainer/voice/<id>/<hash>.m4a（scripts/explainer/voices.py が Actions で作る）。無ければ無音で長さだけ見積もる。
 使い方: render_explainer.py explainer/<id>.json 出力フォルダー [--fast]（--fast は半分の大きさで確認用）
 """
-import json, math, os, pathlib, re, subprocess, sys, tempfile, wave
+import json, math, os, pathlib, re, shutil, subprocess, sys, tempfile, wave
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
@@ -730,6 +730,20 @@ def main(spec, out_dir, fast=False):
     out = out_dir / f"{ep['id']}.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-i", str(audio), "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
                     "-af", f"loudnorm=I={ep.get('loudness', -18 if L.vertical else -16)}:TP=-2:LRA=11", "-movflags", "+faststart", "-shortest", str(out)], check=True)
+
+    # 4.5) 大きさの上限（MB）。超えたら、上限に収まるビットレートで2パスで作り直す
+    cap = float(ep.get("max_mb") or os.environ.get("EXPLAINER_MAX_MB") or 0)
+    if cap and out.stat().st_size > cap * 1e6:
+        dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(out)],
+                                   capture_output=True, text=True).stdout)
+        vbr = int((cap * 0.94 * 8e6) / dur - 128e3)  # 余裕6%、音声128k
+        small = tmp / "small.mp4"
+        base = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(out), "-c:v", "libx264", "-preset", "slow", "-b:v", str(vbr),
+                "-pix_fmt", "yuv420p", "-passlogfile", str(tmp / "pass")]
+        subprocess.run(base + ["-pass", "1", "-an", "-f", "null", "/dev/null"], check=True)
+        subprocess.run(base + ["-pass", "2", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(small)], check=True)
+        shutil.move(str(small), str(out))
+        print("size capped:", round(out.stat().st_size / 1e6, 1), "MB", f"(video {vbr // 1000}k)")
 
     # 5) 確認用の一覧画像
     tw = 270 if L.vertical else 480
