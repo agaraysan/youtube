@@ -34,7 +34,7 @@ def big_text_card(im, ep, text, color, top, bottom):
     while True:
         f = B.serif(fs)
         lines = B.wrap(d, text, f, maxw) if d.textlength(text, font=f) > maxw else [text]
-        if len(lines) <= 2 and all(d.textlength(l, font=f) <= maxw for l in lines):
+        if len(lines) <= 2 and all(d.textlength(l, font=f) <= maxw for l in lines) and fs * 1.25 * len(lines) + 120 <= bottom - top - 40:
             break
         fs *= 0.9
     lh = fs * 1.25
