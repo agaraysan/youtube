@@ -1,0 +1,367 @@
+Codex の画像生成機能で、祖父母と孫が手作りの飾りをツリーにつける写真風の画像を作成しました。指定フォルダーに [image.png（1920×1080）](/home/runner/work/youtube/youtube/assets/generated/ex056_05_outro_jp/image.png) と [result.json](/home/runner/work/youtube/youtube/assets/generated/ex056_05_outro_jp/result.json) を保存し、両方を検証しました。
+
+`codex-inbox` への送信は未完了です。`GH_PUSH_TOKEN` は空で、この環境では `.git` が読み取り専用で、`github.com` の名前解決にも失敗しました。GitHub コネクタ経由のアップロードも、書き込みに必要な承認を取得できない環境設定のため実行できませんでした。
+
+--- stderr ---
+als, non-goals, anti-goals
+- constraints
+- approaches (above)
+- the parts of the how they decided, as they decided them
+- what's left to the builder
+
+For a small change, the short design covers the same points in a line
+or two each and goes straight to your human partner, without the
+builder check.
+
+**Where it goes:** in a software repo,
+`docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`, committed.
+Otherwise, ask. Your human partner's preferences override both.
+
+**Builder check** (for a project): dispatch a fresh subagent with
+`builder-check-prompt.md` in this directory. When you tell your human
+partner you're writing it up, say a reviewer will read it first and you
+may come back once with a few questions. Don't hand over the document
+until the check is back. Sort what the builder asks into three piles:
+
+- **Answered already** by the conversation or the project: put the answer
+  in the document.
+- **Minor:** a sensible builder could settle it without changing what gets
+  built. Settle it yourself and mark it in the document as your call.
+- **Theirs:** only your human partner can answer it, and the answer changes
+  what gets built.
+
+Bring the "theirs" pile in one message, most important first. Update the
+document with their answers, then hand it over with a short list of the
+calls you made so they can check those while reading. That's the only
+round of questions the check produces. Without a subagent tool, read the
+document as that builder yourself.
+
+<HARD-GATE>
+Nothing gets built until your human partner approves the design doc:
+the short one for a small change, the full one for a project.
+Building includes writing product code, scaffolding, installing
+dependencies, creating projects, and invoking an implementation skill.
+Reading and exploring are fine.
+
+Two exceptions. If they opted out of the questions, the skill is done
+and the gate goes with it. A spike they said yes to may be built; it
+stays labeled throwaway, and keeping what it produced is a new request
+that comes back through this gate.
+
+After the design doc is approved, the next step is the plan: invoke
+superpowers:writing-plans and no other skill.
+</HARD-GATE>
+
+## Red Flags
+
+| Thought | Reality |
+|---------|---------|
+| "I'll offer a menu of what they might want" | Options steer. Ask them to describe it first. |
+| "I'll fill in sensible defaults" | Good. Say them out loud. A default they never heard is one they couldn't reject. |
+| "I've answered their questions, so I'll write the doc" | Lay out the approaches first, in a message of their own. |
+| "I should explain the process first" | Ask your question. The process shows itself. |
+| "They said 'sounds good' to the idea" | Approval covers what you showed them. A design doc you haven't written isn't approved. |
+| "The spike works, I'll keep building on it" | Keeping it is a new request. Back through the gate. |
+
+## Visual Companion
+
+A browser tab for showing mockups, diagrams, and prototypes. It's a
+tool, not a mode: accepting it doesn't send every question to the
+browser.
+
+**Offer it just-in-time.** Offer it the first time one of the moments
+above comes up, never upfront. The offer is its own message with nothing
+else in it:
+
+> "This might be easier if I show you. Want me to open a browser tab with some mockups?"
+
+If they decline, stay in text and don't offer again unless they raise it.
+
+**Per question, ask: would they understand this better by seeing it?**
+Mockups, layouts, diagrams, and side-by-side designs go in the browser.
+Requirements, scope, tradeoffs, and conceptual choices stay in text. A
+question about a UI topic isn't automatically a visual question.
+
+If they accept, read `visual-companion.md` in this directory before
+starting the server.
+---
+name: verification-before-completion
+description: Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always
+---
+
+# Verification Before Completion
+
+## Overview
+
+**Core principle:** Evidence before claims, always.
+
+**Violating the letter of this rule is violating the spirit of this rule.**
+
+## The Iron Law
+
+```
+NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE
+```
+
+If you haven't run the verification command in this message, you cannot claim it passes.
+
+## The Gate Function
+
+```
+BEFORE claiming any status or expressing satisfaction:
+
+1. IDENTIFY: What command proves this claim?
+2. RUN: Execute the FULL command (fresh, complete)
+3. READ: Full output, check exit code, count failures
+4. VERIFY: Does output confirm the claim?
+   - If NO: State actual status with evidence
+   - If YES: State claim WITH evidence
+5. ONLY THEN: Make the claim
+
+Skip any step = lying, not verifying
+```
+
+## Common Failures
+
+| Claim | Requires | Not Sufficient |
+|-------|----------|----------------|
+| Tests pass | Test command output: 0 failures | Previous run, "should pass" |
+| Linter clean | Linter output: 0 errors | Partial check, extrapolation |
+| Build succeeds | Build command: exit 0 | Linter passing, logs look good |
+| Bug fixed | Test original symptom: passes | Code changed, assumed fixed |
+| Regression test works | Red-green cycle verified | Test passes once |
+| Agent completed | VCS diff shows changes | Agent reports "success" |
+| Requirements met | Line-by-line checklist | Tests passing |
+
+## Red Flags - STOP
+
+- Using "should", "probably", "seems to"
+- Expressing satisfaction before verification ("Great!", "Perfect!", "Done!", etc.)
+- About to commit/push/PR without verification
+- Trusting agent success reports
+- Relying on partial verification
+- Thinking "just this once"
+- Tired and wanting work over
+- **ANY wording implying success without having run verification**
+
+## Rationalization Prevention
+
+| Excuse | Reality |
+|--------|---------|
+| "Should work now" | RUN the verification |
+| "I'm confident" | Confidence ≠ evidence |
+| "Just this once" | No exceptions |
+| "Linter passed" | Linter ≠ compiler |
+| "Agent said success" | Verify independently |
+| "I'm tired" | Exhaustion ≠ excuse |
+| "Partial check is enough" | Partial proves nothing |
+| "Different words so rule doesn't apply" | Spirit over letter |
+
+## Key Patterns
+
+**Tests:**
+```
+✅ [Run test command] [See: 34/34 pass] "All tests pass"
+❌ "Should pass now" / "Looks correct"
+```
+
+**Regression tests (TDD Red-Green):**
+```
+✅ Write → Run (pass) → Revert fix → Run (MUST FAIL) → Restore → Run (pass)
+❌ "I've written a regression test" (without red-green verification)
+```
+
+**Build:**
+```
+✅ [Run build] [See: exit 0] "Build passes"
+❌ "Linter passed" (linter doesn't check compilation)
+```
+
+**Requirements:**
+```
+✅ Re-read plan → Create checklist → Verify each → Report gaps or completion
+❌ "Tests pass, phase complete"
+```
+
+**Agent delegation:**
+```
+✅ Agent reports success → Check VCS diff → Verify changes → Report actual state
+❌ Trust agent report
+```
+
+## When To Apply
+
+**ALWAYS before:**
+- ANY variation of success/completion claims
+- ANY expression of satisfaction
+- ANY positive statement about work state
+- Committing, PR creation, task completion
+- Moving to next task
+- Delegating to agents
+
+**Rule applies to:**
+- Exact phrases
+- Paraphrases and synonyms
+- Implications of success
+- ANY communication suggesting completion/correctness
+
+exec
+/bin/bash -lc 'git status --short
+git remote
+if [ -n "${GH_PUSH_TOKEN:-}" ]; then echo '"'GH_PUSH_TOKEN: nonempty'; else echo 'GH_PUSH_TOKEN: empty'; fi
+p=requests/images/ex056_05_outro_jp.json
+if test -f \""'$p"; then cat "$p"; fi
+ls -ld .git
+rg -n '"'\"files\"' assets/generated -g result.json -m 1 | head -5
+ls -l /home/runner/.codex/generated_images/01a2379a-d337-7c61-8358-53ed865c690f/" in /home/runner/work/youtube/youtube
+ succeeded in 0ms:
+?? assets/generated/ex056_04_safe_jp/
+origin
+GH_PUSH_TOKEN: empty
+drwxr-xr-x 7 runner runner 4096 Dec  2 16:33 .git
+assets/generated/ex030_02_banana/result.json:6: "files": [
+assets/generated/ex007p_02_q/result.json:6: "files": [
+assets/generated/ex045_04_write/result.json:6: "files": [
+assets/generated/ex059_04_local/result.json:6: "files": [
+assets/generated/ex003p_01_octopus/result.json:6: "files": [
+total 2824
+-rw-r--r-- 1 runner runner 2889133 Dec  2 16:34 exec-0541d27a-8861-4d98-8256-c8136f65c650.png
+
+exec
+/bin/bash -lc 'cat assets/generated/ex056_04_safe_jp/result.json
+ls -al assets/generated/ex056_05_outro_jp
+git ls-remote --exit-code origin refs/heads/codex-inbox >/tmp/ex056-05-remote.out 2>/tmp/ex056-05-remote.err
+rc=$?
+echo "remote exit: $rc"
+sed -E '"'s#https?://["'^ ]+#<remote>#g'"' /tmp/ex056-05-remote.err" in /home/runner/work/youtube/youtube
+ succeeded in 0ms:
+{
+ "id": "ex056_04_safe_jp",
+ "status": "ok",
+ "via": "codex",
+ "codex_returncode": 0,
+ "files": [
+  "image.png"
+ ],
+ "at_utc": "2026-12-02T16:34:30.122995Z"
+}total 24
+drwxr-xr-x   2 runner runner  4096 Dec  2 16:33 .
+drwxr-xr-x 423 runner runner 20480 Dec  2 16:34 ..
+remote exit: 128
+fatal: unable to access '<remote> Could not resolve host: github.com
+
+codex
+画像を生成しました。指定の1920×1080に整えて保存します。GitHub への接続では名前解決エラーが出たため、クラウド環境のスキルを使って送信経路を確認します。
+exec
+/bin/bash -lc "cat /home/runner/.codex/plugins/cache/openai-curated-remote/cloud-environment/0.2.6/skills/runtime/SKILL.md
+python - <<'PY'
+from pathlib import Path
+import json
+from PIL import Image, ImageOps
+
+asset_id = \"ex056_05_outro_jp\"
+output = Path(\"assets/generated\") / asset_id
+source = Path(\"/home/runner/.codex/generated_images/01a2379a-d337-7c61-8358-53ed865c690f/exec-0541d27a-8861-4d98-8256-c8136f65c650.png\")
+with Image.open(source) as image:
+    ImageOps.fit(image.convert(\"RGB\"), (1920, 1080), Image.Resampling.LANCZOS).save(output / \"image.png\", format=\"PNG\")
+result = {\"id\": asset_id, \"status\": \"ok\", \"via\": \"codex-cloud\", \"files\": [\"image.png\"]}
+(output / \"result.json\").write_text(json.dumps(result, indent=2) + \"\\n\")
+with Image.open(output / \"image.png\") as image:
+    assert (image.format, image.size) == (\"PNG\", (1920, 1080))
+    image.verify()
+assert json.loads((output / \"result.json\").read_text()) == result
+print(\"Verified PNG 1920×1080 and result.json\")
+PY
+git status --short --untracked-files=all" in /home/runner/work/youtube/youtube
+ succeeded in 525ms:
+---
+name: cloud-environment-runtime
+description: Use when a task needs guidance on denied GitHub pushes, workspace files, tools, setup, SSH, network access, or service previews on a managed Codex Cloud computer.
+---
+
+The selected Cloud environment is your computer for this task. Use its workspace, shell, installed applications, and configured connections to do the work and verify the result.
+
+When you start or resume work on the Cloud computer, call `cloud_environment.environment_status({})` if available. Check again after its configuration changes. Its `environment_id` identifies the machine it describes. Its `portals` are configured inbound connections to that machine, identified by protocol and port. A configured connection does not establish that a service is running. If status is unavailable or describes a different machine, continue with what you can verify on the selected computer. Discard earlier status when the machine changes or detaches.
+
+If a saved Cloud environment is reported missing, ask the user to check **Settings → Codex Cloud → Environments** in the same workspace. Report the cause if a tool confirms it. Otherwise, say it may be unpublished or deleted only if every page of `list_templates` loads and none contains its previously seen `template_id`.
+
+- **Work with files or code.** Each task has its own workspace. A Default environment can start without a repository. On resume, inspect the files already there and preserve existing edits. For repo work, use the matching checkout or connected provider. Read [Repositories](references/repositories.md) to verify a requested revision, find a missing checkout, or resolve a provider access issue.
+- **Start a server.** Avoid ports reserved for Cloud system services, even if nothing is listening yet; desktop and browser services can start on demand. These include `22` (SSH), `8000` (browser auth), `8001` (CUA MCP gateway), `8080` (browser config), `8081` (Neko), `8082` (Neko proxy), `8083` (reserved browser service port), `8085` (browser controller), `9222` (Chromium CDP), `31460` (browser extension server), and `50002` (Neko WebRTC TCP mux, when configured). Check for other listeners before choosing a port, and never stop a system service to free one. For a new HTTP preview, prefer `3000` when the selected machine lists it as HTTP in `environment_status.portals`, it’s free, and the app can use it. Otherwise prefer another suitable configured HTTP port. Honor the user’s port and reuse an existing listener for the intended app.
+- **Inspect the Cloud desktop.** The Cloud desktop is the remote computer's graphical interface, separate from the user's Codex desktop app, web, or mobile client. Use this plugin’s `cloud-desktop` skill to explore a running Cloud app, investigate a visual bug interactively, use an existing browser session or native window, or hand control to the user. Honor any browser, tab, device, or test mode the user names.
+- **Run a suite or repeat a check.** Use the project’s test command and its configured browser mode. For new scripted checks, prefer headless automation such as Playwright for repeatable assertions, viewport sweeps, and scripted captures. Use a visible browser when the check depends on a real display. If a scripted check fails, reproduce the failing step in the app when it would help explain the failure.
+- **Preview a service for the user.** The app runs on the Cloud computer. An authenticated HTTP preview works on desktop, web, and mobile. SSH forwarding opens it locally on the computer running the user's Codex desktop app. Read [Service previews](references/previews.md) before choosing a connection, opening a preview, or helping configure a missing port.
+- **Deliver a file.** Open or read back the result in its intended format and link its absolute path in the originating chat. On supported desktop clients, **Save as…** downloads a copy.
+- **Set up tools.** Read [Packages](references/packages.md) before installing dependencies or [Docker](references/docker.md) before building or running containers.
+- **Connect to a service.** Read [Networking](references/networking.md) to check current policy and credentials, then test the intended service with its actual client. For a configured VPN or a private connectivity problem, also read [VPN](references/vpn.md).
+- **Provide a terminal SSH command.** Use these steps when the user explicitly asks to connect to the Cloud environment from a terminal over SSH. For app previews, follow [Service previews](references/previews.md). Confirm the selected executor and its `environment_id`, and verify an SSH portal when status can report it. On that executor, run `id -un` for the SSH user and `ssh-keygen -lf /run/codex-ssh/host_key.pub -E sha256` for the trusted host fingerprint. If SSH is unavailable, say so instead of guessing connection details.
+
+  Give the user this command to run locally, replacing `USER` and `ENV_ID` with the verified values, and the SHA256 fingerprint to check before accepting the host key:
+
+  ```sh
+  ssh -o 'ProxyCommand=codex tcp-tunnel --environment-id %n' USER@ENV_ID
+  ```
+
+  Keep `%n`: OpenSSH lowercases `%h`, but environment IDs are case-sensitive. Mention CLI version or `codex login` only for setup or troubleshooting.
+- **Change or repair the environment.** Read [Environment changes](references/environment-changes.md) for onboarding, adding repositories to the configuration, or changing access. Read [Diagnostics](references/diagnostics.md) before inspecting setup logs.
+
+## Recover a denied GitHub push
+
+For a GitHub.com HTTPS push that returns 403 with `Permission to OWNER/REPO.git denied to LOGIN`, copy the repository and login from the error. Call `cloud_environment.environment_status` with `{"github_push":{"repository_full_name":"OWNER/REPO","denied_login":"LOGIN"}}` if supported. Only offer selection recovery when `github_push_access` contains `installation_url`. Otherwise explain the Git error using any verified permissions.
+
+When you have the installation URL, start your final reply with one short sentence reporting the failed push, branch, and HTTP status. In the Codex app, put the explanation and next steps in the expanded card below. Substitute the verified URL and names, and use the user's language. For an organization, mention that an organization owner can update the selection.
+
+```markdown
+<details open>
+<summary>Allow pushes to OWNER/REPO</summary>
+
+Anyone can clone this public repository. GitHub doesn’t list it among the repositories `LOGIN` can access through the ChatGPT Codex Connector.
+
+1. [Manage access on GitHub](INSTALLATION_URL).
+2. Under **Repository access → Only select repositories**, add **REPO** if it’s missing and save.
+3. Reply “:codex-followup[Retry push]{prompt="Check access for LOGIN and retry my original push to OWNER/REPO if GitHub confirms write permission."}”. I’ll check access before trying again.
+
+Already selected? Ask a repository admin to check your write access.
+
+</details>
+```
+
+For the Codex CLI and other text clients, use a bold heading followed by the same Markdown steps. Replace the follow-up directive with **Retry push**. Omit the HTML tags and the directive syntax.
+
+Let the user decide when to retry after selection recovery. Recheck `environment_status` before retrying, including for a dry run. Copy the original repository and login verbatim. With `has_push_permission: true`, retry the original command once to the same branch, preserving every option. Ask if the original push is ambiguous. Report Git’s result and stop. With `has_push_permission: false`, GitHub lists the repository for this account. Ask a repository admin to check LOGIN’s write access. With `installation_url`, the repository is still missing from the account’s list. If the check fails, report that access is unverified and offer to check again on request. Wait for GitHub to confirm push permission before this retry.
+Verified PNG 1920×1080 and result.json
+?? assets/generated/ex056_05_outro_jp/image.png
+?? assets/generated/ex056_05_outro_jp/result.json
+
+exec
+/bin/bash -lc 'git fetch origin codex-inbox 2>/tmp/ex056-05-fetch.err
+rc=$?
+echo "fetch exit: $rc"
+sed -E '"'s#https?://["'^ ]+#<remote>#g'"' /tmp/ex056-05-fetch.err
+test -w .git && echo '.git writable'
+test -s assets/generated/ex056_05_outro_jp/image.png && file assets/generated/ex056_05_outro_jp/image.png" in /home/runner/work/youtube/youtube
+ succeeded in 0ms:
+fetch exit: 255
+error: cannot open '.git/FETCH_HEAD': Read-only file system
+assets/generated/ex056_05_outro_jp/image.png: PNG image data, 1920 x 1080, 8-bit/color RGB, non-interlaced
+
+mcp: codex_apps/github.search_branches started
+mcp: codex_apps/github.search_branches (completed)
+mcp: codex_apps/github.fetch_commit started
+mcp: codex_apps/github.fetch_commit (completed)
+exec
+/bin/bash -lc "git rev-parse '04cac8c373aacbeb302feca8402bb23d8d751b05"'^{tree}'"'
+stat -c %s assets/generated/ex056_05_outro_jp/image.png
+git ls-tree '04cac8c373aacbeb302feca8402bb23d8d751b05' assets/generated/ex056_05_outro_jp/" in /home/runner/work/youtube/youtube
+ succeeded in 0ms:
+9b436e044f017ffd3e9858c10652ef04b9d64452
+3402094
+
+mcp: codex_apps/github.create_blob started
+mcp: codex_apps/github.create_blob (failed)
+MCP tool call requires approval, but approval policy is never
+codex
+Codex の画像生成機能で、祖父母と孫が手作りの飾りをツリーにつける写真風の画像を作成しました。指定フォルダーに [image.png（1920×1080）](/home/runner/work/youtube/youtube/assets/generated/ex056_05_outro_jp/image.png) と [result.json](/home/runner/work/youtube/youtube/assets/generated/ex056_05_outro_jp/result.json) を保存し、両方を検証しました。
+
+`codex-inbox` への送信は未完了です。`GH_PUSH_TOKEN` は空で、この環境では `.git` が読み取り専用で、`github.com` の名前解決にも失敗しました。GitHub コネクタ経由のアップロードも、書き込みに必要な承認を取得できない環境設定のため実行できませんでした。
+tokens used
+30,325
