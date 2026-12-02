@@ -152,7 +152,14 @@ def refresh(force=False):
                 write_local(cur)
                 print("ほかのジョブが更新した鍵を使います。")
                 return
-        sys.exit(f"鍵の更新に失敗しました（HTTP {e.code}）。ログインし直して Secret を入れ直してください。")
+        try:
+            err = json.loads(e.read() or b"{}")
+            err = err.get("error", err)
+            reason = err.get("code") or err.get("error") or "" if isinstance(err, dict) else str(err)
+        except Exception:
+            reason = ""
+        print(f"鍵の更新に失敗しました（HTTP {e.code} {reason}）。Codex 自身の更新に任せます。")
+        return
     for k in ("id_token", "access_token", "refresh_token"):
         if r.get(k):
             t[k] = r[k]
