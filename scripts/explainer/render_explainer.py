@@ -620,6 +620,8 @@ def main(spec, out_dir, fast=False):
                 kicker = f"{lab}{ch}" if lab else f"POINT {int(ch):02d}"
             if s.get("rank"):
                 kicker = "RANKING"
+            if s.get("kicker"):
+                kicker = s["kicker"]
             head = s.get("telop") or (ep["chapters"][ch] if ch else None)
             if s.get("telop") and (s["n"] == 0 or ep.get("transition") == "slide"):  # 冒頭（絵本は全部）は中央のタイトル
                 s["telop_l"] = pro_title(s["telop"])
