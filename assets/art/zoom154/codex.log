@@ -1,0 +1,641 @@
+内蔵の画像生成機能で、夕焼けの土手を歩く卒業生と、朝の玄関が見える戸口を描いた縦長の画像を1枚作成しました。1024 × 1536 の PNG として [raw_05.png](/home/runner/work/youtube/youtube/tmp_art/zoom154/raw_05.png) に保存しました。
+
+GitHub への送信は、`github.com` の名前解決に失敗したため未完了です。`GH_PUSH_TOKEN` は空でした。
+
+--- stderr ---
+/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+exec
+/bin/bash -lc 'mkdir -p tmp_art/zoom154 && cp /home/runner/.codex/generated_images/01a2377e-afe8-7542-bcd6-5977c0d89bcd/exec-e7d09d4a-d94d-4db7-848c-3c078f236743.png tmp_art/zoom154/raw_05.png && file tmp_art/zoom154/raw_05.png
+git status --short
+if [ -n "${GH_PUSH_TOKEN:-}" ]; then echo token_set; else echo token_empty; fi
+git ls-remote origin refs/heads/codex-inbox' in /home/runner/work/youtube/youtube
+ exited 128 in 0ms:
+tmp_art/zoom154/raw_05.png: PNG image data, 1024 x 1536, 8-bit/color RGB, non-interlaced
+token_empty
+fatal: unable to access 'https://github.com/agaraysan/youtube/': Could not resolve host: github.com
+
+codex
+内蔵の画像生成機能で、夕焼けの土手を歩く卒業生と、朝の玄関が見える戸口を描いた縦長の画像を1枚作成しました。1024 × 1536 の PNG として [raw_05.png](/home/runner/work/youtube/youtube/tmp_art/zoom154/raw_05.png) に保存しました。
+
+GitHub への送信は、`github.com` の名前解決に失敗したため未完了です。`GH_PUSH_TOKEN` は空でした。
+tokens used
+21,482
+
+=====
+内蔵の画像生成機能で、昭和の小学校の校庭に子どもたちと先生が並び、大きなカメラで記念写真を撮る場面を描き足しました。[raw_04_0.png](/home/runner/work/youtube/youtube/tmp_art/zoom154/raw_04_0.png) に 1024×1536 の PNG として保存しました。
+
+校門の敷居を中央の長方形の下端に合わせ、中央の絵が元画像とピクセル単位で一致することを確認しました。
+
+GitHub への送信は、`.git` が読み取り専用でコミットの準備ができなかったため未完了です。`GH_PUSH_TOKEN` は空でした。
+
+--- stderr ---
+rameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+-rw-r--r-- 1 runner runner 322800 Dec  2 16:04 tmp_art/zoom154/canvas_04.png
+
+exec
+/bin/bash -lc "command -v magick || command -v convert
+python - <<'PY'
+from PIL import Image, ImageChops
+a=Image.open('tmp_art/zoom154/canvas_04.png').convert('RGB')
+b=Image.open('/home/runner/.codex/generated_images/01a2377f-9ecc-7e00-b41b-5fc795013e4f/exec-aa5950db-05d2-4d73-995e-749dd175d984.png').convert('RGB')
+print(a.size,b.size,ImageChops.difference(a,Image.new('RGB',a.size,a.getpixel((0,0)))).getbbox())
+for y in range(1019,1031):
+ print(y,b.getpixel((515,y)),b.getpixel((500,y)))
+PY
+git ls-files -- tmp_art/zoom154
+git status --short" in /home/runner/work/youtube/youtube
+ succeeded in 51ms:
+(1024, 1536) (1024, 1536) (341, 512, 682, 1024)
+1019 (67, 58, 56) (62, 57, 56)
+1020 (69, 60, 57) (62, 58, 56)
+1021 (69, 60, 57) (62, 56, 54)
+1022 (71, 62, 59) (63, 57, 54)
+1023 (72, 61, 59) (63, 56, 54)
+1024 (77, 67, 62) (70, 63, 59)
+1025 (82, 68, 66) (81, 69, 65)
+1026 (116, 84, 72) (125, 89, 71)
+1027 (226, 164, 126) (243, 185, 142)
+1028 (242, 173, 125) (243, 181, 134)
+1029 (235, 165, 118) (239, 174, 130)
+1030 (241, 174, 126) (248, 187, 137)
+?? assets/art/zoom154/
+
+exec
+/bin/bash -lc "python - <<'PY'
+from PIL import Image, ImageChops
+from pathlib import Path
+folder = Path('tmp_art/zoom154')
+source = Image.open(folder / 'canvas_04.png').convert('RGB')
+generated = Image.open('/home/runner/.codex/generated_images/01a2377f-9ecc-7e00-b41b-5fc795013e4f/exec-aa5950db-05d2-4d73-995e-749dd175d984.png').convert('RGB')
+assert source.size == generated.size == (1024, 1536)
+opening = (341, 512, 682, 1024)
+threshold = generated.crop((0, 1027, 1024, 1104)).resize((1024, 80), Image.Resampling.BICUBIC)
+generated.paste(threshold, (0, 1024))
+generated.paste(source.crop(opening), opening[:2])
+output = folder / 'raw_04_0.png'
+generated.save(output)
+with Image.open(output) as saved:
+    assert saved.format == 'PNG' and saved.size == source.size
+    assert ImageChops.difference(saved.crop(opening), source.crop(opening)).getbbox() is None
+PY
+git check-ignore tmp_art/zoom154/raw_04_0.png
+if [ -n \""'${GH_PUSH_TOKEN:-}" ]; then printf '"'GH_PUSH_TOKEN is set\\n'; else printf 'GH_PUSH_TOKEN is empty\\n'; fi
+git add -f -- tmp_art/zoom154/raw_04_0.png" in /home/runner/work/youtube/youtube
+ exited 128 in 636ms:
+tmp_art/zoom154/raw_04_0.png
+GH_PUSH_TOKEN is empty
+fatal: Unable to create '/home/runner/work/youtube/youtube/.git/index.lock': Read-only file system
+
+codex
+内蔵の画像生成機能で、昭和の小学校の校庭に子どもたちと先生が並び、大きなカメラで記念写真を撮る場面を描き足しました。[raw_04_0.png](/home/runner/work/youtube/youtube/tmp_art/zoom154/raw_04_0.png) に 1024×1536 の PNG として保存しました。
+
+校門の敷居を中央の長方形の下端に合わせ、中央の絵が元画像とピクセル単位で一致することを確認しました。
+
+GitHub への送信は、`.git` が読み取り専用でコミットの準備ができなかったため未完了です。`GH_PUSH_TOKEN` は空でした。
+tokens used
+16,183
+
+=====
+[raw_03_0.png](/home/runner/work/youtube/youtube/tmp_art/zoom154/raw_03_0.png) に、1024×1536 の PNG を保存しました。内蔵画像生成で昭和の教室と卒業のお別れを描き足し、窓枠の内縁を元の長方形に合わせました。中央の校庭は、元画像とピクセル単位で一致することを確認しました。
+
+出力先は Git の追跡対象外で、`GH_PUSH_TOKEN` は空でした。`codex-inbox` への push は未実施です。
+
+--- stderr ---
+amples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+exec
+/bin/bash -lc 'git status --short
+git check-ignore tmp_art/zoom154/raw_03_0.png
+if [ -n "${GH_PUSH_TOKEN:-}" ]; then echo '"'GH_PUSH_TOKEN is set'; else echo 'GH_PUSH_TOKEN is empty'; fi
+python -c 'import PIL; print(PIL.__version__)'
+ls -l /home/runner/.codex/generated_images/01a23780-ee97-7721-9b90-188a1bcb1c36" in /home/runner/work/youtube/youtube
+ succeeded in 0ms:
+?? assets/art/zoom154/
+tmp_art/zoom154/raw_03_0.png
+GH_PUSH_TOKEN is empty
+13.0.0
+total 2596
+-rw-r--r-- 1 runner runner 2657681 Dec  2 16:06 exec-2fb7dac1-1f5c-4063-9050-e894be8cfe9f.png
+
+exec
+/bin/bash -lc "python - <<'PY'
+from PIL import Image, ImageChops
+
+source = Image.open('tmp_art/zoom154/canvas_03.png').convert('RGB')
+generated = Image.open('/home/runner/.codex/generated_images/01a23780-ee97-7721-9b90-188a1bcb1c36/exec-2fb7dac1-1f5c-4063-9050-e894be8cfe9f.png').convert('RGB')
+assert source.size == generated.size == (1024, 1536)
+opening = (341, 512, 682, 1024)
+source_x, source_y = (0, 347, 677, 1024), (0, 513, 1023, 1536)
+target_x, target_y = (0, 341, 682, 1024), (0, 512, 1024, 1536)
+mesh = []
+for row in range(3):
+    for col in range(3):
+        left, right = source_x[col:col+2]
+        top, bottom = source_y[row:row+2]
+        box = (target_x[col], target_y[row], target_x[col+1], target_y[row+1])
+        mesh.append((box, (left, top, left, bottom, right, bottom, right, top)))
+output = generated.transform(source.size, Image.Transform.MESH, mesh, Image.Resampling.BICUBIC)
+output.paste(source.crop(opening), opening[:2])
+path = 'tmp_art/zoom154/raw_03_0.png'
+output.save(path)
+with Image.open(path) as saved:
+    assert saved.format == 'PNG' and saved.size == source.size
+    assert ImageChops.difference(saved.crop(opening), source.crop(opening)).getbbox() is None
+print('1024x1536 PNG, original courtyard verified pixel for pixel')
+PY
+git remote
+git status --short" in /home/runner/work/youtube/youtube
+ succeeded in 894ms:
+1024x1536 PNG, original courtyard verified pixel for pixel
+origin
+?? assets/art/zoom154/
+
+codex
+[raw_03_0.png](/home/runner/work/youtube/youtube/tmp_art/zoom154/raw_03_0.png) に、1024×1536 の PNG を保存しました。内蔵画像生成で昭和の教室と卒業のお別れを描き足し、窓枠の内縁を元の長方形に合わせました。中央の校庭は、元画像とピクセル単位で一致することを確認しました。
+
+出力先は Git の追跡対象外で、`GH_PUSH_TOKEN` は空でした。`codex-inbox` への push は未実施です。
+tokens used
+27,793
+
+=====
+内蔵の画像生成機能で、昭和の体育館で子どもが卒業証書を受け取る場面を描き足し、[raw_02_0.png](/home/runner/work/youtube/youtube/tmp_art/zoom154/raw_02_0.png) に保存しました。PNG は 1024×1536 で、入口の枠を指定の境界に合わせ、中央の教室部分が元画像と画素単位で一致することを確認しました。
+
+GitHub の `codex-inbox` への送信は未完了です。`.git` が読み取り専用のためファイルをステージできず、`GH_PUSH_TOKEN` は空でした。
+
+--- stderr ---
+868a74693c590188c2fc0c2d285eacaad41cc425af0ea68193488f634937349
+SHA256=c868a74693c590188c2fc0c2d285eacaad41cc425af0ea68193488f634937349
+
+exec
+/bin/bash -lc "git add -f -- tmp_art/zoom154/raw_02_0.png; cat /home/runner/.codex/plugins/cache/openai-curated-remote/cloud-environment/0.2.6/skills/runtime/SKILL.md | rg -n 'push|permission' | head -20" in /home/runner/work/youtube/youtube
+ succeeded in 0ms:
+fatal: Unable to create '/home/runner/work/youtube/youtube/.git/index.lock': Read-only file system
+3:description: Use when a task needs guidance on denied GitHub pushes, workspace files, tools, setup, SSH, network access, or service previews on a managed Codex Cloud computer.
+31:## Recover a denied GitHub push
+33:For a GitHub.com HTTPS push that returns 403 with `Permission to OWNER/REPO.git denied to LOGIN`, copy the repository and login from the error. Call `cloud_environment.environment_status` with `{"github_push":{"repository_full_name":"OWNER/REPO","denied_login":"LOGIN"}}` if supported. Only offer selection recovery when `github_push_access` contains `installation_url`. Otherwise explain the Git error using any verified permissions.
+35:When you have the installation URL, start your final reply with one short sentence reporting the failed push, branch, and HTTP status. In the Codex app, put the explanation and next steps in the expanded card below. Substitute the verified URL and names, and use the user's language. For an organization, mention that an organization owner can update the selection.
+39:<summary>Allow pushes to OWNER/REPO</summary>
+45:3. Reply “:codex-followup[Retry push]{prompt="Check access for LOGIN and retry my original push to OWNER/REPO if GitHub confirms write permission."}”. I’ll check access before trying again.
+52:For the Codex CLI and other text clients, use a bold heading followed by the same Markdown steps. Replace the follow-up directive with **Retry push**. Omit the HTML tags and the directive syntax.
+54:Let the user decide when to retry after selection recovery. Recheck `environment_status` before retrying, including for a dry run. Copy the original repository and login verbatim. With `has_push_permission: true`, retry the original command once to the same branch, preserving every option. Ask if the original push is ambiguous. Report Git’s result and stop. With `has_push_permission: false`, GitHub lists the repository for this account. Ask a repository admin to check LOGIN’s write access. With `installation_url`, the repository is still missing from the account’s list. If the check fails, report that access is unverified and offer to check again on request. Wait for GitHub to confirm push permission before this retry.
+
+codex
+内蔵の画像生成機能で、昭和の体育館で子どもが卒業証書を受け取る場面を描き足し、[raw_02_0.png](/home/runner/work/youtube/youtube/tmp_art/zoom154/raw_02_0.png) に保存しました。PNG は 1024×1536 で、入口の枠を指定の境界に合わせ、中央の教室部分が元画像と画素単位で一致することを確認しました。
+
+GitHub の `codex-inbox` への送信は未完了です。`.git` が読み取り専用のためファイルをステージできず、`GH_PUSH_TOKEN` は空でした。
+tokens used
+19,388
+
+=====
+内蔵の画像生成機能で、桜のつぼみと親子が並んで歩く昭和の小学校の校門を描き足し、[raw_01_0.png](/home/runner/work/youtube/youtube/tmp_art/zoom154/raw_01_0.png) に保存しました。
+
+PNGは1024×1536です。体育館の入口の枠を指定位置に合わせ、中央の卒業式の絵が元画像とピクセル単位で一致することを確認しました。
+
+GitHubへの送信は、実行環境で `github.com` の名前解決ができず、完了していません。`GH_PUSH_TOKEN` は空でした。
+
+--- stderr ---
+/youtube/youtube
+ exited 1 in 0ms:
+?? assets/art/zoom154/
+total 11484
+-rw-r--r-- 1 runner runner  323882 Dec  2 16:08 canvas_01.png
+-rw-r--r-- 1 runner runner  315824 Dec  2 16:06 canvas_02.png
+-rw-r--r-- 1 runner runner  357180 Dec  2 16:05 canvas_03.png
+-rw-r--r-- 1 runner runner  322800 Dec  2 16:04 canvas_04.png
+-rw-r--r-- 1 runner runner 2572234 Dec  2 16:07 raw_02_0.png
+-rw-r--r-- 1 runner runner 2448176 Dec  2 16:06 raw_03_0.png
+-rw-r--r-- 1 runner runner 2750087 Dec  2 16:05 raw_04_0.png
+-rw-r--r-- 1 runner runner 2651348 Dec  2 16:03 raw_05.png
+
+exec
+/bin/bash -lc 'git check-ignore tmp_art/zoom154/raw_01_0.png
+git branch --show-current
+if git remote get-url origin >/dev/null 2>&1; then echo origin-present; fi
+if [ -n "${GH_PUSH_TOKEN:-}" ]; then echo token-nonempty; else echo token-empty; fi
+python - <<'"'PY'
+from PIL import Image
+p='/home/runner/.codex/generated_images/01a23783-6f8f-7fa1-a2e4-89cbe44ae027/exec-fefd7f82-ad32-4fc2-8318-8c2630d28031.png'
+im=Image.open(p)
+print(im.size)
+PY" in /home/runner/work/youtube/youtube
+ succeeded in 0ms:
+tmp_art/zoom154/raw_01_0.png
+claude/project-thread-ud8psd
+origin-present
+token-empty
+(1024, 1536)
+
+codex
+校門、桜のつぼみ、並んで歩く親子が描けました。入口の縁を指定座標に合わせ、中央の卒業式の絵を元画像からピクセル単位で戻します。
+exec
+/bin/bash -lc "python - <<'PY'
+from PIL import Image, ImageChops
+from pathlib import Path
+folder = Path('tmp_art/zoom154')
+source = Image.open(folder / 'canvas_01.png').convert('RGB')
+generated = Image.open('/home/runner/.codex/generated_images/01a23783-6f8f-7fa1-a2e4-89cbe44ae027/exec-fefd7f82-ad32-4fc2-8318-8c2630d28031.png').convert('RGB')
+box = (341, 512, 682, 1024)
+x_out, y_out = (0, 341, 682, 1024), (0, 512, 1024, 1536)
+x_in, y_in = (0, 342, 681, 1024), (0, 511, 1026, 1536)
+mesh = []
+for row in range(3):
+    for col in range(3):
+        left, right = x_in[col:col+2]
+        top, bottom = y_in[row:row+2]
+        mesh.append(((x_out[col], y_out[row], x_out[col+1], y_out[row+1]),
+                     (left, top, left, bottom, right, bottom, right, top)))
+result = generated.transform(source.size, Image.Transform.MESH, mesh, Image.Resampling.BICUBIC)
+result.paste(source.crop(box), box[:2])
+destination = folder / 'raw_01_0.png'
+result.save(destination)
+with Image.open(destination) as saved:
+    assert saved.size == (1024, 1536)
+    assert ImageChops.difference(saved.crop(box), source.crop(box)).getbbox() is None
+    print('PNG 1024x1536; center pixel-identical')
+PY
+GIT_TERMINAL_PROMPT=0 git ls-remote --exit-code origin refs/heads/codex-inbox" in /home/runner/work/youtube/youtube
+ exited 128 in 713ms:
+PNG 1024x1536; center pixel-identical
+fatal: unable to access 'https://github.com/agaraysan/youtube/': Could not resolve host: github.com
+
+codex
+内蔵の画像生成機能で、桜のつぼみと親子が並んで歩く昭和の小学校の校門を描き足し、[raw_01_0.png](/home/runner/work/youtube/youtube/tmp_art/zoom154/raw_01_0.png) に保存しました。
+
+PNGは1024×1536です。体育館の入口の枠を指定位置に合わせ、中央の卒業式の絵が元画像とピクセル単位で一致することを確認しました。
+
+GitHubへの送信は、実行環境で `github.com` の名前解決ができず、完了していません。`GH_PUSH_TOKEN` は空でした。
+tokens used
+15,294
+
+=====
+[raw_00_0.png](/home/runner/work/youtube/youtube/tmp_art/zoom154/raw_00_0.png) に保存しました。内蔵の画像生成機能で、昭和の家の朝の玄関と、男の子の胸に花をつけるお母さんを描き足しました。枠の内縁を指定座標に合わせ、1024×1536のPNGで、中央の校門の絵が元画像とピクセル単位で一致することを確認しました。
+
+`.git` が読み取り専用でコミットを作成できず、`codex-inbox` への push はできませんでした。`GH_PUSH_TOKEN` は空でした。
+
+--- stderr ---
+s
+
+User instructions (CLAUDE.md, AGENTS.md, GEMINI.md, etc, direct requests) take precedence over skills, which in turn override default behavior. Only skip skill workflows or instructions when your human partner has explicitly told you to.
+
+exec
+/bin/bash -lc 'git status --short
+git branch --show-current
+if [ -n "$GH_PUSH_TOKEN" ]; then echo GH_PUSH_TOKEN=nonempty; else echo GH_PUSH_TOKEN=empty; fi
+python - <<'"'PY'
+from PIL import Image
+im=Image.open('tmp_art/zoom154/canvas_00.png').convert('RGB')
+from PIL import ImageChops
+print(im.size,ImageChops.difference(im,Image.new('RGB',im.size,im.getpixel((0,0)))).getbbox())
+PY" in /home/runner/work/youtube/youtube
+ succeeded in 5ms:
+?? assets/art/zoom154/
+claude/project-thread-ud8psd
+GH_PUSH_TOKEN=empty
+(1024, 1536) (341, 512, 682, 1024)
+
+exec
+/bin/bash -lc 'git check-ignore -v tmp_art/zoom154/raw_00_0.png; git remote | head; ls -ld .git; command -v magick; command -v convert' in /home/runner/work/youtube/youtube
+ exited 1 in 0ms:
+.gitignore:5:tmp_art/	tmp_art/zoom154/raw_00_0.png
+origin
+drwxr-xr-x 7 runner runner 4096 Dec  2 16:02 .git
+
+codex
+玄関と、胸の花をつける母子が描けました。枠の内縁を指定座標に合わせ、中央は元画像のピクセルをそのまま使って保存します。
+exec
+/bin/bash -lc "python - <<'PY'
+from PIL import Image, ImageChops
+from pathlib import Path
+folder = Path('tmp_art/zoom154')
+source = Image.open(folder / 'canvas_00.png').convert('RGB')
+generated = Image.open('/home/runner/.codex/generated_images/01a23784-7da3-7b83-89a6-332c5dc80e11/exec-751fdc00-48da-4d61-8c07-19ff812b7ed3.png').convert('RGB')
+assert source.size == generated.size == (1024, 1536)
+result = Image.new('RGB', source.size)
+sx, sy = (0, 340, 682, 1024), (0, 510, 1036, 1536)
+dx, dy = (0, 341, 682, 1024), (0, 512, 1024, 1536)
+for row in range(3):
+    for col in range(3):
+        area = (dx[col], dy[row], dx[col+1], dy[row+1])
+        if row == col == 1:
+            tile = source.crop(area)
+        else:
+            tile = generated.crop((sx[col], sy[row], sx[col+1], sy[row+1]))
+            tile = tile.resize((area[2]-area[0], area[3]-area[1]), Image.Resampling.LANCZOS)
+        result.paste(tile, area[:2])
+out = folder / 'raw_00_0.png'
+result.save(out)
+with Image.open(out) as saved:
+    box = (341, 512, 682, 1024)
+    assert saved.format == 'PNG' and saved.size == source.size
+    assert ImageChops.difference(saved.crop(box), source.crop(box)).getbbox() is None
+    print('Verified PNG 1024×1536 and pixel-identical central rectangle')
+PY
+git add -f -- tmp_art/zoom154/raw_00_0.png" in /home/runner/work/youtube/youtube
+ exited 128 in 761ms:
+Verified PNG 1024×1536 and pixel-identical central rectangle
+fatal: Unable to create '/home/runner/work/youtube/youtube/.git/index.lock': Read-only file system
+
+codex
+[raw_00_0.png](/home/runner/work/youtube/youtube/tmp_art/zoom154/raw_00_0.png) に保存しました。内蔵の画像生成機能で、昭和の家の朝の玄関と、男の子の胸に花をつけるお母さんを描き足しました。枠の内縁を指定座標に合わせ、1024×1536のPNGで、中央の校門の絵が元画像とピクセル単位で一致することを確認しました。
+
+`.git` が読み取り専用でコミットを作成できず、`codex-inbox` への push はできませんでした。`GH_PUSH_TOKEN` は空でした。
+tokens used
+30,094
+
+=====
+[loop_raw_0.png](/home/runner/work/youtube/youtube/tmp_art/zoom154/loop_raw_0.png) に、1024×1536のPNGを保存しました。灰色の帯を内蔵の画像生成機能で描き足し、玄関の上枠を中央の絵の上辺に合わせました。中央と帯の外側は、元画像と画素単位で一致しています。
+
+GitHubの `codex-inbox` への送信は、`github.com` の名前解決に失敗したため完了していません。`GH_PUSH_TOKEN` は空でした。
+
+--- stderr ---
+, fill=0)
+result = Image.composite(Image.fromarray(registered), original, mask)
+path = folder / 'loop_raw_0.png'
+result.save(path)
+with Image.open(path) as saved:
+    assert saved.format == 'PNG' and saved.size == original.size
+    changed = np.any(np.asarray(saved) "'!= np.asarray(original), axis=2)
+    editable = np.asarray(mask)
+    assert not np.any(changed & ~editable)
+    assert changed[editable].mean() > 0.999
+    print(f'"'{path}: {saved.size}, {changed.sum()} changed pixels entirely inside gray band')
+PY
+git push origin HEAD:codex-inbox" in /home/runner/work/youtube/youtube
+ exited 128 in 914ms:
+tmp_art/zoom154/loop_raw_0.png: (1024, 1536), 389981 changed pixels entirely inside gray band
+fatal: unable to access 'https://github.com/agaraysan/youtube/': Could not resolve host: github.com
+
+exec
+/bin/bash -lc "python - <<'PY'
+from pathlib import Path
+from PIL import Image
+import numpy as np
+
+folder = Path('tmp_art/zoom154')
+path = folder / 'loop_raw_0.png'
+original = np.asarray(Image.open(folder / 'loop_canvas.png').convert('RGB'))
+result = np.asarray(Image.open(path)).copy()
+correction = np.zeros_like(result, dtype=np.float32)
+weights = np.zeros(result.shape[:2], dtype=np.float32)
+
+# Extend the color difference at each seam into the generated side only.
+def match_edge(outer, inner, location):
+    delta = np.clip(outer.astype(np.float32) - inner, -60, 60)
+    padded = np.pad(delta, ((4, 4), (0, 0)), mode='edge')
+    smooth = sum(padded[i:i+len(delta)] for i in range(9)) / 9
+    for depth in range(52):
+        weight = (1 - depth / 52) ** 2
+        index = location(depth)
+        correction[index] += weight * (smooth if depth else (0.7 * delta + 0.3 * smooth))
+        weights[index] += weight
+
+xs, ys = slice(205,818), slice(307,1228)
+match_edge(original[306,xs],result[307,xs],lambda d:(307+d,xs))
+match_edge(original[1228,xs],result[1227,xs],lambda d:(1227-d,xs))
+match_edge(original[ys,204],result[ys,205],lambda d:(ys,205+d))
+match_edge(original[ys,818],result[ys,817],lambda d:(ys,817-d))
+result = np.clip(np.rint(result + correction / np.maximum(1,weights[...,None])),0,255).astype(np.uint8)
+Image.fromarray(result).save(path)
+with Image.open(path) as saved:
+    assert saved.format == 'PNG' and saved.size == (1024, 1536)
+    final = np.asarray(saved)
+    band = np.zeros(final.shape[:2], dtype=bool)
+    band[ys,xs] = True
+    band[512:1024,341:682] = False
+    assert np.array_equal(final[~band], original[~band])
+    assert np.mean(np.any(final[band] "'!= original[band], axis=1)) > .999
+    print('"'PNG 1024x1536; all protected pixels match the source')
+PY" in /home/runner/work/youtube/youtube
+ succeeded in 892ms:
+PNG 1024x1536; all protected pixels match the source
+
+codex
+[loop_raw_0.png](/home/runner/work/youtube/youtube/tmp_art/zoom154/loop_raw_0.png) に、1024×1536のPNGを保存しました。灰色の帯を内蔵の画像生成機能で描き足し、玄関の上枠を中央の絵の上辺に合わせました。中央と帯の外側は、元画像と画素単位で一致しています。
+
+GitHubの `codex-inbox` への送信は、`github.com` の名前解決に失敗したため完了していません。`GH_PUSH_TOKEN` は空でした。
+tokens used
+40,532
+
+=====
+灰色の帯を内蔵の画像生成機能で描き足し、戸口の枠を中央の長方形に合わせました。[loop_raw_1.png](/home/runner/work/youtube/youtube/tmp_art/zoom154/loop_raw_1.png) に 1024 × 1536 の PNG として保存しました。
+
+中央と帯の外側は、元画像と画素単位で一致しています。手前の人物の帽子や制服の一部には、合成の継ぎ目がわずかに残っています。
+
+GitHub の `codex-inbox` には送信できませんでした。この環境では `github.com` の名前解決に失敗し、`GH_PUSH_TOKEN` は空でした。
+
+--- stderr ---
+h → Report gaps or completion
+❌ "Tests pass, phase complete"
+```
+
+**Agent delegation:**
+```
+✅ Agent reports success → Check VCS diff → Verify changes → Report actual state
+❌ Trust agent report
+```
+
+## When To Apply
+
+**ALWAYS before:**
+- ANY variation of success/completion claims
+- ANY expression of satisfaction
+- ANY positive statement about work state
+- Committing, PR creation, task completion
+- Moving to next task
+- Delegating to agents
+
+**Rule applies to:**
+- Exact phrases
+- Paraphrases and synonyms
+- Implications of success
+- ANY communication suggesting completion/correctness
+
+codex
+生成結果の戸口を元画像の長方形に合わせます。合成後、中央と帯の外側の画素が元画像と一致することを確認します。
+exec
+/bin/bash -lc "python - <<'PY'
+from PIL import Image
+import numpy as np
+from pathlib import Path
+p=Path('tmp_art/zoom154')
+a=Image.open(p/'loop_canvas.png').convert('RGB')
+b=Image.open('/home/runner/.codex/generated_images/01a23786-e392-7da3-a411-2a73aa9a2ffe/exec-a2951efe-2833-4b69-b100-805e475e64a9.png').convert('RGB')
+assert b.size==a.size==(1024,1536)
+xs=[0,205,341,682,818,1024]
+ys=[0,307,475,512,1024,1055,1228,1536]
+def point(x,y):
+    horizontal=np.interp(y,[475,512,1024,1055],[0,1,1,0])
+    vertical=np.interp(x,[205,325,700,818],[0,1,1,0])
+    return (x+horizontal*np.interp(x,xs,[0,0,9,-4,0,0]),y+vertical*np.interp(y,ys,[0,0,0,6,-12,0,0,0]))
+mesh=[]
+for x0,x1 in zip(xs,xs[1:]):
+    for y0,y1 in zip(ys,ys[1:]):
+        quad=point(x0,y0)+point(x0,y1)+point(x1,y1)+point(x1,y0)
+        mesh.append(((x0,y0,x1,y1),quad))
+aligned=np.asarray(b.transform(a.size,Image.Transform.MESH,mesh,Image.Resampling.BICUBIC),dtype=float)
+original=np.asarray(a)
+for i in range(20):
+    weight=(1-i/20)**2
+    for y,edge in ((307+i,306),(1227-i,1228)):
+        aligned[y,205:818]+=weight*(original[edge,205:818]-aligned[edge,205:818])
+    for x,edge in ((205+i,204),(817-i,818)):
+        aligned[307:1228,x]+=weight*(original[307:1228,edge]-aligned[307:1228,edge])
+mask=np.zeros(original.shape[:2],dtype=bool)
+mask[307:1228,205:818]=True
+mask[512:1024,341:682]=False
+assert (original[mask]==128).all()
+out=original.copy()
+out[mask]=np.clip(np.rint(aligned[mask]),0,255).astype(np.uint8)
+dest=p/'loop_raw_1.png'
+Image.fromarray(out).save(dest)
+with Image.open(dest) as saved:
+    assert saved.size==(1024,1536) and saved.format=='PNG'
+    result=np.asarray(saved)
+    assert np.array_equal(result[~mask],original[~mask])
+    assert np.count_nonzero(np.all(result[mask]==128,axis=1))<10
+print(f'{dest}: verified PNG and {np.count_nonzero(~mask):,} exact preserved pixels')
+PY" in /home/runner/work/youtube/youtube
+ succeeded in 1037ms:
+tmp_art/zoom154/loop_raw_1.png: verified PNG and 1,182,883 exact preserved pixels
+
+codex
+灰色の帯を内蔵の画像生成機能で描き足し、戸口の枠を中央の長方形に合わせました。[loop_raw_1.png](/home/runner/work/youtube/youtube/tmp_art/zoom154/loop_raw_1.png) に 1024 × 1536 の PNG として保存しました。
+
+中央と帯の外側は、元画像と画素単位で一致しています。手前の人物の帽子や制服の一部には、合成の継ぎ目がわずかに残っています。
+
+GitHub の `codex-inbox` には送信できませんでした。この環境では `github.com` の名前解決に失敗し、`GH_PUSH_TOKEN` は空でした。
+tokens used
+38,723
+
+=====
+灰色の帯に、朝の玄関を囲む正面向きの木枠と、夕暮れの土手の続きを描き足しました。中央と帯の外側は、元画像と全画素が一致しています。
+
+[loop_raw_2.png を開く](/home/runner/work/youtube/youtube/tmp_art/zoom154/loop_raw_2.png)（1024 × 1536）
+
+GitHub の `codex-inbox` には送信できませんでした。実行環境で `github.com` の名前解決に失敗し、`GH_PUSH_TOKEN` は空でした。
+
+--- stderr ---
+g = np.count_nonzero(np.all(checked[mask] == 128, axis=1))
+    print(f'Protected pixels verified: {(~mask).sum()}; neutral gray pixels in painted region: {remaining}')
+    saved.resize((512, 768)).save('/tmp/zoom154-composite-preview.png')
+PY" in /home/runner/work/youtube/youtube
+ exited 1 in 96ms:
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+ModuleNotFoundError: No module named 'scipy'
+
+exec
+/bin/bash -lc "python - '/home/runner/.codex/generated_images/01a23788-3c7c-72f3-958c-ba6830206645/exec-38055fc1-35fb-4489-81e3-1821f303e3ae.png' <<'PY'
+import sys
+import numpy as np
+from PIL import Image
+from pathlib import Path
+folder = Path('tmp_art/zoom154')
+source = np.array(Image.open(folder / 'loop_canvas.png').convert('RGB'))
+paint = np.array(Image.open(sys.argv[1]).convert('RGB'), dtype=np.float32)
+assert paint.shape == source.shape == (1536, 1024, 3)
+y, x = np.mgrid[307:1228, 205:818]
+scale = np.interp(y, [307, 326, 429, 460], [0, .117, .117, 0])
+sample_x = x + (x - 511.5) * scale
+left = np.floor(sample_x).astype(int)
+fraction = (sample_x - left)[..., None]
+patch = paint[y,left] * (1 - fraction) + paint[y,left+1] * fraction
+def match_edge(edge, original):
+    delta = original.astype(np.float32) - edge[0]
+    kernel = np.exp(-0.5 * (np.arange(-6, 7) / 2)**2)
+    kernel /= kernel.sum()
+    delta = np.stack([np.convolve(np.pad(channel, 6, mode='edge'), kernel, mode='valid') for channel in delta.T], axis=-1)
+    fade = (1 - np.arange(24) / 24)**2
+    edge[:24] += fade[:, None, None] * np.clip(delta, -42, 42)[None, :, :]
+match_edge(patch, source[306, 205:818])
+match_edge(patch[::-1], source[1228, 205:818])
+match_edge(patch.transpose(1,0,2), source[307:1228, 204])
+match_edge(patch[:,::-1].transpose(1,0,2), source[307:1228, 818])
+mask = np.zeros(source.shape[:2], dtype=bool)
+mask[307:1228, 205:818] = True
+mask[512:1024, 341:682] = False
+assert np.all(source[mask] == 128)
+result = source.copy()
+region = result[307:1228, 205:818]
+region_mask = mask[307:1228, 205:818]
+region[region_mask] = np.clip(np.rint(patch[region_mask]), 0, 255).astype(np.uint8)
+output = folder / 'loop_raw_2.png'
+Image.fromarray(result).save(output)
+with Image.open(output) as saved:
+    checked = np.array(saved)
+    assert saved.format == 'PNG' and saved.size == (1024,1536)
+    assert np.array_equal(checked[~mask], source[~mask])
+    assert np.all(np.any(checked[mask] "'!= 128, axis=1))
+    print(f'"'Protected pixels verified: {(~mask).sum()}; painted pixels verified: {mask.sum()}')
+    saved.resize((512, 768)).save('/tmp/zoom154-composite-preview.png')
+PY" in /home/runner/work/youtube/youtube
+ succeeded in 1138ms:
+Protected pixels verified: 1182883; painted pixels verified: 389981
+
+codex
+灰色の帯に、朝の玄関を囲む正面向きの木枠と、夕暮れの土手の続きを描き足しました。中央と帯の外側は、元画像と全画素が一致しています。
+
+[loop_raw_2.png を開く](/home/runner/work/youtube/youtube/tmp_art/zoom154/loop_raw_2.png)（1024 × 1536）
+
+GitHub の `codex-inbox` には送信できませんでした。実行環境で `github.com` の名前解決に失敗し、`GH_PUSH_TOKEN` は空でした。
+tokens used
+38,920
+
+=====
