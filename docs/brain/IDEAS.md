@@ -1,6 +1,6 @@
 # 頭の体操・雑学シリーズ：調査メモと企画一覧
 
-更新：2026-11-16（Claude）。週1回の定期実行で、このファイルを読み、更新し、試作を作る。
+更新：2026-12-07（Claude）。週1回の定期実行で、このファイルを読み、更新し、試作を作る。
 
 ## 方針（あがさんの希望）
 
@@ -25,6 +25,8 @@
   - 出典：https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/
 - **2026年9〜11月の公式の変更**（11/30確認）：音楽のAI表示（11月）、公益性のある内容の広告対象拡大（10月）、有料プロモーションの表示（9月）。頭の体操に関係する新しいルールはなし。8月から「再生は動画が始まった瞬間に数える」に変わった（ショートの冒頭で問題を見せる方針と合う）。
   - 出典：https://support.google.com/youtube/answer/10008196?hl=ja
+- **12/7確認**：収益化ルールに新しい変更なし（2027年2月の入口変更が最新）。日本の脳トレ系チャンネルは、漢字・クイズの定番型が引き続き見られている。季節ものの次は1月（七草・鏡開き）と2月（節分）。
+  - 出典：https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/ 、https://yutura.net/channel/67335/
 
 ## 試作した型（brain/episodes/）
 
@@ -44,6 +46,8 @@
 | brain_silhouette_001 | シルエット 12問 | 絵文字 | |
 | brain_missing_number_001 | ぬけている数字さがし 6問 | なし | |
 | brain_showa_tools_001 | 昭和なつかし道具 8問 | Codex 8枚 | 思い出のコメントを誘う |
+| brain_bird_kanji_001 | 鳥の漢字 読み 12問 | なし | 2026-12-07。魚へんと同じ型、別テーマ |
+| brain_tree_kanji_001 | 木へんの漢字 読み 12問 | なし | 2026-12-07。季節の字（椿・榎・鰍など）の一言つき |
 
 ## あがさんの評価（2026-11-16）
 
