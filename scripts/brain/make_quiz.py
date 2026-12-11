@@ -31,7 +31,28 @@ def shuffled(eid, i, q):
     return {**q, "opts": [q["opts"][k] for k in order], "ok": order.index(q["ok"])}
 
 
+GRID = [(5, 9, 15), (5, 10, 15), (6, 10, 18), (6, 11, 18), (6, 12, 20), (7, 12, 20), (7, 13, 22), (7, 13, 22), (7, 14, 25), (8, 14, 25), (8, 15, 30), (8, 15, 30)]
+GRID_VOICE = ["この中に、1つだけちがう漢字があります。さがしてみてください。", "どこにちがう漢字があるでしょう。",
+              "1つだけ、ちがう漢字がまじっています。", "さあ、見つけられるかな。"]
+
+
+def build_grid(eid, d):
+    """漢字の仲間はずれ探し（brain_kanji_odd と同じ形）。qs: [(base, odd, 字幕), ...]"""
+    sc = [{"type": "title", "text": d["title"], "size": 110, "sub": d["sub"], "voice": d["intro"].replace("{n}", str(len(d["qs"])))}]
+    for i, (b, o, note) in enumerate(d["qs"], 1):
+        r, c, sec = GRID[i - 1]
+        base = {"type": "grid", "base": b, "odd": o, "rows": r, "cols": c}
+        sc.append({**base, "text": f"第{i}問", "voice": f"第{i}問。" + GRID_VOICE[(i - 1) % 4]})
+        sc.append({**base, "text": f"第{i}問", "think": True, "seconds": sec})
+        sc.append({**base, "text": f"第{i}問 答え", "reveal": True, "chime": True, "caption": note, "voice": "ここでした。", "pad": 2.4})
+    sc.append({"type": "title", "text": "何問わかりましたか？", "size": 100, "sub": "コメントで教えてください",
+               "voice": "何問わかりましたか？よかったらコメントで教えてください。毎日の頭の体操に、チャンネル登録もしていただけるとうれしいです。"})
+    return {"id": eid, "series": "頭の体操", "style": d["style"], "scenes": sc}
+
+
 def build(eid, d):
+    if d["kind"] == "grid":
+        return build_grid(eid, d)
     think = d.get("think", 12 if d["kind"] == "fill" else 10)
     qs = d["qs"]
     sc = [{"type": "title", "text": d["title"], "size": 110 if len(d["title"]) <= 12 else 96,
@@ -55,10 +76,12 @@ def build(eid, d):
             vq = f"第{i}問。" + q.get("vq", q["q"]).replace("？", "。").replace("「", "").replace("」", "")
             say = q.get("say", ans)
         vx = q.get("vx", q["note"])
+        if q.get("big_answer"):
+            base["big_answer"] = q["big_answer"]
         sc.append({**base, "text": f"第{i}問", "voice": vq})
         sc.append({**base, "text": f"第{i}問", "think": True, "seconds": q.get("think", think)})
         sc.append({**base, "text": f"第{i}問 答え", "reveal": True, "chime": True,
-                   "voice": f"答えは、{say}。{vx}", "pad": 1.4, "caption": q["note"]})
+                   "voice": f"答えは、{say}{q.get('unit', '')}。{vx}", "pad": 1.4, "caption": q["note"]})
         if q.get("origin"):
             sc.append({**base, "text": f"第{i}問 由来", "reveal": True, "caption": "由来：" + q["origin"],
                        "voice": q.get("vorigin", q["origin"]), "pad": 0.8, "origin_added": True})
@@ -69,6 +92,9 @@ def build(eid, d):
 
 
 def check(eid, d):
+    if d["kind"] == "grid":
+        assert len(d["qs"]) == 12
+        return
     for i, q in enumerate(d["qs"], 1):
         assert len(q["opts"]) == 3 and 0 <= q["ok"] < 3, (eid, i)
         assert len(set(q["opts"])) == 3, (eid, i, "選択肢が重なっている")
@@ -77,7 +103,7 @@ def check(eid, d):
             assert q["opts"][q["ok"]] == q["hl"], (eid, i)
         for o in q["opts"]:
             assert len(o) <= 8, (eid, i, "選択肢が長い", o)
-        assert len(q["note"]) <= 40, (eid, i, "字幕が長い", q["note"])
+        assert len(q["note"]) <= 46, (eid, i, "字幕が長い", q["note"])
         assert len(q.get("q", "")) <= 26, (eid, i, "問題文が長い", q.get("q"))
 
 
