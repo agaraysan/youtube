@@ -1,0 +1,242 @@
+日本の住宅の玄関で、シニア女性が笑顔で贈り物を受け取る場面を、Codex の画像生成機能で実写風に作成しました。1920×1080 の PNG です。
+
+- [01.png](/home/runner/work/youtube/youtube/assets/generated/ex045_00_hook_jp/01.png)
+- [result.json](/home/runner/work/youtube/youtube/assets/generated/ex045_00_hook_jp/result.json)
+
+GitHub の `codex-inbox` への送信は未完了です。`GH_PUSH_TOKEN` は空で、Git は `github.com` の名前解決に失敗しました。GitHub コネクタ経由のアップロードにも承認が必要で、この環境では承認を取得できませんでした。
+
+--- stderr ---
+ew/zoom107
+  remotes/origin/art-preview/zoom108
+  remotes/origin/art-preview/zoom109
+  remotes/origin/art-preview/zoom111
+  remotes/origin/art-preview/zoom112
+  remotes/origin/art-preview/zoom113
+  remotes/origin/art-preview/zoom114
+  remotes/origin/art-preview/zoom115
+  remotes/origin/art-preview/zoom116
+  remotes/origin/art-preview/zoom117
+  remotes/origin/art-preview/zoom121
+  remotes/origin/art-preview/zoom122
+  remotes/origin/art-preview/zoom123
+  remotes/origin/art-preview/zoom124
+  remotes/origin/art-preview/zoom125
+  remotes/origin/art-preview/zoom126
+  remotes/origin/art-preview/zoom127
+  remotes/origin/art-preview/zoom128
+  remotes/origin/art-preview/zoom129
+  remotes/origin/art-preview/zoom130
+  remotes/origin/art-preview/zoom131
+  remotes/origin/art-preview/zoom132
+  remotes/origin/art-preview/zoom133
+  remotes/origin/art-preview/zoom134
+  remotes/origin/art-preview/zoom135
+  remotes/origin/art-preview/zoom136
+  remotes/origin/art-preview/zoom137
+  remotes/origin/art-preview/zoom138
+  remotes/origin/art-preview/zoom139
+  remotes/origin/art-preview/zoom140
+  remotes/origin/art-preview/zoom141
+  remotes/origin/art-preview/zoom142
+  remotes/origin/art-preview/zoom148
+  remotes/origin/art-preview/zoom149
+  remotes/origin/art-preview/zoom150
+  remotes/origin/art-preview/zoom151
+  remotes/origin/art-preview/zoom157
+  remotes/origin/art-preview/zoom158
+  remotes/origin/art-preview/zoom159
+  remotes/origin/art-preview/zoom160
+  remotes/origin/art-preview/zoom161
+  remotes/origin/art-preview/zoom162
+  remotes/origin/brain-previews
+  remotes/origin/claude/project-thread-061f5m
+  remotes/origin/claude/project-thread-3z6x6z
+  remotes/origin/claude/project-thread-65koy8
+  remotes/origin/claude/project-thread-e7z46e
+  remotes/origin/claude/project-thread-ud8psd
+  remotes/origin/claude/project-thread-y5fm1k
+  remotes/origin/claude/project-thread-yg8wju
+  remotes/origin/codex-inbox
+  remotes/origin/main
+  remotes/origin/media
+  remotes/origin/previews
+  remotes/origin/spot-previews
+git writable probe=1
+
+codex
+画像の生成を進めています。GitHub の名前解決に失敗したため、Cloud 環境のスキルを使って送信経路を確認します。
+exec
+/bin/bash -lc 'cat /home/runner/.codex/plugins/cache/openai-curated-remote/cloud-environment/0.2.6/skills/runtime/SKILL.md' in /home/runner/work/youtube/youtube
+ succeeded in 0ms:
+---
+name: cloud-environment-runtime
+description: Use when a task needs guidance on denied GitHub pushes, workspace files, tools, setup, SSH, network access, or service previews on a managed Codex Cloud computer.
+---
+
+The selected Cloud environment is your computer for this task. Use its workspace, shell, installed applications, and configured connections to do the work and verify the result.
+
+When you start or resume work on the Cloud computer, call `cloud_environment.environment_status({})` if available. Check again after its configuration changes. Its `environment_id` identifies the machine it describes. Its `portals` are configured inbound connections to that machine, identified by protocol and port. A configured connection does not establish that a service is running. If status is unavailable or describes a different machine, continue with what you can verify on the selected computer. Discard earlier status when the machine changes or detaches.
+
+If a saved Cloud environment is reported missing, ask the user to check **Settings → Codex Cloud → Environments** in the same workspace. Report the cause if a tool confirms it. Otherwise, say it may be unpublished or deleted only if every page of `list_templates` loads and none contains its previously seen `template_id`.
+
+- **Work with files or code.** Each task has its own workspace. A Default environment can start without a repository. On resume, inspect the files already there and preserve existing edits. For repo work, use the matching checkout or connected provider. Read [Repositories](references/repositories.md) to verify a requested revision, find a missing checkout, or resolve a provider access issue.
+- **Start a server.** Avoid ports reserved for Cloud system services, even if nothing is listening yet; desktop and browser services can start on demand. These include `22` (SSH), `8000` (browser auth), `8001` (CUA MCP gateway), `8080` (browser config), `8081` (Neko), `8082` (Neko proxy), `8083` (reserved browser service port), `8085` (browser controller), `9222` (Chromium CDP), `31460` (browser extension server), and `50002` (Neko WebRTC TCP mux, when configured). Check for other listeners before choosing a port, and never stop a system service to free one. For a new HTTP preview, prefer `3000` when the selected machine lists it as HTTP in `environment_status.portals`, it’s free, and the app can use it. Otherwise prefer another suitable configured HTTP port. Honor the user’s port and reuse an existing listener for the intended app.
+- **Inspect the Cloud desktop.** The Cloud desktop is the remote computer's graphical interface, separate from the user's Codex desktop app, web, or mobile client. Use this plugin’s `cloud-desktop` skill to explore a running Cloud app, investigate a visual bug interactively, use an existing browser session or native window, or hand control to the user. Honor any browser, tab, device, or test mode the user names.
+- **Run a suite or repeat a check.** Use the project’s test command and its configured browser mode. For new scripted checks, prefer headless automation such as Playwright for repeatable assertions, viewport sweeps, and scripted captures. Use a visible browser when the check depends on a real display. If a scripted check fails, reproduce the failing step in the app when it would help explain the failure.
+- **Preview a service for the user.** The app runs on the Cloud computer. An authenticated HTTP preview works on desktop, web, and mobile. SSH forwarding opens it locally on the computer running the user's Codex desktop app. Read [Service previews](references/previews.md) before choosing a connection, opening a preview, or helping configure a missing port.
+- **Deliver a file.** Open or read back the result in its intended format and link its absolute path in the originating chat. On supported desktop clients, **Save as…** downloads a copy.
+- **Set up tools.** Read [Packages](references/packages.md) before installing dependencies or [Docker](references/docker.md) before building or running containers.
+- **Connect to a service.** Read [Networking](references/networking.md) to check current policy and credentials, then test the intended service with its actual client. For a configured VPN or a private connectivity problem, also read [VPN](references/vpn.md).
+- **Provide a terminal SSH command.** Use these steps when the user explicitly asks to connect to the Cloud environment from a terminal over SSH. For app previews, follow [Service previews](references/previews.md). Confirm the selected executor and its `environment_id`, and verify an SSH portal when status can report it. On that executor, run `id -un` for the SSH user and `ssh-keygen -lf /run/codex-ssh/host_key.pub -E sha256` for the trusted host fingerprint. If SSH is unavailable, say so instead of guessing connection details.
+
+  Give the user this command to run locally, replacing `USER` and `ENV_ID` with the verified values, and the SHA256 fingerprint to check before accepting the host key:
+
+  ```sh
+  ssh -o 'ProxyCommand=codex tcp-tunnel --environment-id %n' USER@ENV_ID
+  ```
+
+  Keep `%n`: OpenSSH lowercases `%h`, but environment IDs are case-sensitive. Mention CLI version or `codex login` only for setup or troubleshooting.
+- **Change or repair the environment.** Read [Environment changes](references/environment-changes.md) for onboarding, adding repositories to the configuration, or changing access. Read [Diagnostics](references/diagnostics.md) before inspecting setup logs.
+
+## Recover a denied GitHub push
+
+For a GitHub.com HTTPS push that returns 403 with `Permission to OWNER/REPO.git denied to LOGIN`, copy the repository and login from the error. Call `cloud_environment.environment_status` with `{"github_push":{"repository_full_name":"OWNER/REPO","denied_login":"LOGIN"}}` if supported. Only offer selection recovery when `github_push_access` contains `installation_url`. Otherwise explain the Git error using any verified permissions.
+
+When you have the installation URL, start your final reply with one short sentence reporting the failed push, branch, and HTTP status. In the Codex app, put the explanation and next steps in the expanded card below. Substitute the verified URL and names, and use the user's language. For an organization, mention that an organization owner can update the selection.
+
+```markdown
+<details open>
+<summary>Allow pushes to OWNER/REPO</summary>
+
+Anyone can clone this public repository. GitHub doesn’t list it among the repositories `LOGIN` can access through the ChatGPT Codex Connector.
+
+1. [Manage access on GitHub](INSTALLATION_URL).
+2. Under **Repository access → Only select repositories**, add **REPO** if it’s missing and save.
+3. Reply “:codex-followup[Retry push]{prompt="Check access for LOGIN and retry my original push to OWNER/REPO if GitHub confirms write permission."}”. I’ll check access before trying again.
+
+Already selected? Ask a repository admin to check your write access.
+
+</details>
+```
+
+For the Codex CLI and other text clients, use a bold heading followed by the same Markdown steps. Replace the follow-up directive with **Retry push**. Omit the HTML tags and the directive syntax.
+
+Let the user decide when to retry after selection recovery. Recheck `environment_status` before retrying, including for a dry run. Copy the original repository and login verbatim. With `has_push_permission: true`, retry the original command once to the same branch, preserving every option. Ask if the original push is ambiguous. Report Git’s result and stop. With `has_push_permission: false`, GitHub lists the repository for this account. Ask a repository admin to check LOGIN’s write access. With `installation_url`, the repository is still missing from the account’s list. If the check fails, report that access is unverified and offer to check again on request. Wait for GitHub to confirm push permission before this retry.
+
+exec
+/bin/bash -lc 'cat /home/runner/.codex/plugins/cache/openai-curated-remote/cloud-environment/0.2.6/skills/runtime/references/{networking,repositories}.md' in /home/runner/work/youtube/youtube
+ succeeded in 0ms:
+# Cloud environment networking
+
+Use the actual client against the intended service. For HTTP(S), start in the normal command sandbox with the inherited proxy variables and CA trust. Keep `HTTP_PROXY`, `HTTPS_PROXY`, their lowercase variants, and `NO_PROXY` as supplied. For a read-only HTTP check, compare the response code with the service's expected status. This prints only the code and any connection error.
+
+```sh
+curl -sS --max-time 20 -o /dev/null -w '%{http_code}\n' "$service_url"
+```
+
+The Cloud proxy resolves hostnames, enforces destination policy, and can inject credentials for matching HTTPS requests. A local DNS failure can coexist with a working proxied request. Keep TLS verification enabled. Clients with pinned certificates or custom trust stores may need a configured TLS passthrough route. For inbound access to an app, use the platform's preview or port-forwarding controls.
+
+## When the request fails
+
+- **Cannot reach the proxy.** The sandbox can use a loopback bridge. Check whether a managed networking rule blocks the bridge. If the bridge is unreachable and policy permits a retry, use the command tool's approval flow to try the same request outside the sandbox (`sandbox_permissions="require_escalated"` where supported).
+- **Shell works, app fails.** Try the same URL in the affected browser or desktop app. A successful shell request verifies only that path. Check the app’s proxy and CA settings before proposing a new domain grant.
+- **Destination denied.** Identify which layer denied the request. Check the actual hostname and redirects against the environment policy, which also applies outside the sandbox. For a missing grant, follow [environment changes](environment-changes.md). If an Enterprise **Agent Security** rule blocked the request, identify the rule for a workspace admin. A denial from the service itself calls for checking service permissions. Platform blocks and protected proxy addresses apply in both HTTP modes. Initial checkout and environment registration have separate grants.
+- **Request limited.** Check the response body and headers to identify a proxy error. Honor `Retry-After` on a `429`. For a proxy `503` with `Request size too large`, reduce the payload. For `Average request size too large`, slow the upload.
+- **Git LFS transfer fails.** A successful Git checkout can still leave LFS objects unavailable. Check the repository connection, then the host and method of the failed LFS action. Keep TLS and lock verification enabled, and redact signed URLs and authorization headers.
+
+## Check which policy applies
+
+| Source | What to check |
+| --- | --- |
+| `cloud_environment.environment_status` | Confirm `observations_current: true` before reporting a setting as applied. For network policy, require `network_policy.state: enforced`. For a secret, runtime variable, or outbound identity, check that its `state` is `ready`. After a change, test a new connection. Existing streams can continue. |
+| `/etc/codex/network-policy.json` | The selected executor's startup snapshot. `http_network_policy.egress_rules` lists the expanded startup rules. |
+| `http://proxy:8099/status` | Live proxy policy, VPN state, and routes. If needed, use an approved command outside the sandbox: `curl --noproxy proxy -fsS --max-time 5 http://proxy:8099/status`. Direct sidecar addresses are only reachable from the outer executor. |
+
+If status is stale or unavailable, report what the client verified and which settings remain unknown. Omit unrelated internal hosts, routes, and DNS details.
+
+For restricted HTTP, `network_policy.allowed_hosts` lists custom hosts and `presets` names enabled bundles. When available, `preset_allowed_hosts` expands those bundles and `effective_allowed_hosts` lists the full desired allowlist. An exact host rule covers its paths, methods, and ports. `*.example.com` covers subdomains. Add `example.com` separately to allow the apex.
+
+## Use a configured identity
+
+Use secret names and identity aliases from status, then try the service's normal SDK or CLI. Network access and credential scope are separate checks. The proxy substitutes placeholders only on matching routes, including scheme, hostname, port, method, and path. Keep credential values out of commands and output.
+
+To select a cloud identity, find its `alias` and `provider_kind` in the `connections` list in the version 1 manifest at `OIC_MANIFEST_PATH`. `is_default` marks the provider default. Set these selectors for that command. Preserve inherited auth headers, guard variables, and credential bindings.
+
+| Provider | Manifest field → environment variable |
+| --- | --- |
+| Azure | `identity_endpoint` → `IDENTITY_ENDPOINT`, `config_dir` → `AZURE_CONFIG_DIR` |
+| AWS | `alias` → `AWS_PROFILE`, `config_file` → `AWS_CONFIG_FILE` |
+| GCP | `config_dir` → `CLOUDSDK_CONFIG`, `configuration_name` → `CLOUDSDK_ACTIVE_CONFIG_NAME`, `credentials_file` → `GOOGLE_APPLICATION_CREDENTIALS` |
+
+For a CLI setup failure, check the entry's `setup` outcome. On older Azure environments, the configured default Azure CLI identity can work without a manifest. Try it when the task permits the default. If you cannot select the required identity, report which manifest, version, alias, or selector is missing or unsupported.
+
+## Install the forwarding tool at runtime
+
+For a configured VPN or a private-network problem, follow [Tailscale VPN access](vpn.md). It covers automatic access, legacy grants, native HTTP CONNECT, and local forwarding for clients that need it.
+# Work with repositories
+
+A Cloud task can have zero, one, or several checkouts. Match the host and full owner or group path. Run commands in the matching checkout. If it is missing, open the supplied repository URL or search the connected Git provider. Use the matching GitHub.com, GitHub Enterprise Cloud, or GitLab.com connection for that host. Clone when authorized and the task needs local files.
+
+When the user names a branch, tag, or SHA, resolve it to a commit. For a pull or merge request, use the provider’s head revision and its comparison base for a review. For “latest,” check the current remote ref. Before testing a specific revision, compare it with the checkout’s `HEAD` and inspect local changes. If the revision differs or existing edits would affect the result, use a separate worktree or checkout when supported. Preserve the user’s branch and edits. Report which commit you tested.
+
+If GitHub access is in doubt, test the checkout’s existing HTTPS remote (for example, `git ls-remote origin HEAD` for a remote named `origin`). The checkout can work without a CLI login. A successful read establishes access to that repository. Check API or push permissions separately when needed. If GitHub requests reauthentication, reconnect that connection in **Settings → Plugins** in the same workspace. Follow SSO or 2FA guidance when the reported failure calls for it.
+
+Distinguish a missing connection, denied access, no match, an empty repository, and a missing branch. Providers can conceal private repositories behind a 404. If **Publish** rejects an existing clone, inspect its origin, commit, and working tree.
+
+mcp: codex_apps/github.search_branches started
+mcp: codex_apps/github.search_branches (completed)
+mcp: codex_apps/github.fetch_commit started
+mcp: codex_apps/github.fetch_commit (failed)
+mcp: codex_apps/github.fetch_commit started
+mcp: codex_apps/github.fetch_commit (failed)
+mcp: codex_apps/github.fetch_commit started
+mcp: codex_apps/github.fetch_commit (completed)
+exec
+/bin/bash -lc "python - <<'PY'
+from pathlib import Path
+from PIL import Image, ImageOps
+import json
+out = Path('assets/generated/ex045_00_hook_jp')
+src = '/home/runner/.codex/generated_images/01a2377d-b388-7be2-bc3c-fea570774784/exec-1babceb4-5d1f-4195-8f85-7fede01d6b45.png'
+with Image.open(src) as im:
+    print(im.size)
+    final = ImageOps.fit(im.convert('RGB'), (1920, 1080), Image.Resampling.LANCZOS)
+    final.save(out / '01.png')
+    final.thumbnail((700, 400))
+    final.save('/tmp/ex045_00_hook_jp-preview.jpg')
+record = dict(id=out.name, status='ok', via='codex-cloud', files=['01.png'])
+(out / 'result.json').write_text(json.dumps(record, indent=2) + '\\n')
+with Image.open(out / '01.png') as im:
+    assert (im.format, im.size) == ('PNG', (1920, 1080))
+    im.verify()
+assert json.loads((out / 'result.json').read_text()) == record
+PY
+git status --short --untracked-files=all
+git push origin HEAD:codex-inbox --dry-run" in /home/runner/work/youtube/youtube
+ exited 128 in 597ms:
+(1672, 941)
+?? assets/generated/ex045_00_hook_jp/01.png
+?? assets/generated/ex045_00_hook_jp/result.json
+fatal: unable to access 'https://github.com/agaraysan/youtube/': Could not resolve host: github.com
+
+exec
+/bin/bash -lc 'stat -c %s assets/generated/ex045_00_hook_jp/01.png
+git rev-parse origin/codex-inbox
+git log -1 --format=%T origin/codex-inbox' in /home/runner/work/youtube/youtube
+ succeeded in 0ms:
+2832808
+04cac8c373aacbeb302feca8402bb23d8d751b05
+9b436e044f017ffd3e9858c10652ef04b9d64452
+
+mcp: codex_apps/github.create_blob started
+mcp: codex_apps/github.create_blob (failed)
+MCP tool call requires approval, but approval policy is never
+codex
+日本の住宅の玄関で、シニア女性が笑顔で贈り物を受け取る場面を、Codex の画像生成機能で実写風に作成しました。1920×1080 の PNG です。
+
+- [01.png](/home/runner/work/youtube/youtube/assets/generated/ex045_00_hook_jp/01.png)
+- [result.json](/home/runner/work/youtube/youtube/assets/generated/ex045_00_hook_jp/result.json)
+
+GitHub の `codex-inbox` への送信は未完了です。`GH_PUSH_TOKEN` は空で、Git は `github.com` の名前解決に失敗しました。GitHub コネクタ経由のアップロードにも承認が必要で、この環境では承認を取得できませんでした。
+tokens used
+50,870
