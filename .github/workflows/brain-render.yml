@@ -28,12 +28,13 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           ls brain/episodes/*.json brain/shorts/*.json | awk -v s=${{ matrix.shard }} 'NR % 6 == s' > mine.txt
-          xargs -P 2 -n 1 bash scripts/brain/render_one.sh < mine.txt
+          xargs -P 2 -n 1 bash scripts/brain/render_one.sh < mine.txt | tee done.txt
           # この台の分だけを残す
           mkdir -p part/out/shorts
           while read f; do id=$(basename "$f" .json); case "$f" in brain/shorts/*) d=shorts/;; *) d=;; esac
             cp pv/out/$d$id.* pv/out/$d${id}_sheet.jpg part/out/$d 2>/dev/null || true; done < mine.txt
           cp pv/log_*.txt part/ 2>/dev/null || true
+          grep '^done ' done.txt | cut -d' ' -f2 > part/done_${{ matrix.shard }}.txt || true
           ls -la part/out part/out/shorts
       - uses: actions/upload-artifact@v4
         if: always()
@@ -58,6 +59,17 @@ jobs:
           for m in pv/out/*.mp4; do [ -e "$m" ] || continue; id=$(basename "$m" .mp4); [ -f "brain/episodes/$id.json" ] || rm -f pv/out/$id.* pv/out/${id}_sheet.jpg; done
           for m in pv/out/shorts/*.mp4; do [ -e "$m" ] || continue; id=$(basename "$m" .mp4); [ -f "brain/shorts/$id.json" ] || rm -f pv/out/shorts/$id.* pv/out/shorts/${id}_sheet.jpg; done
           ls -la pv/out pv/out/shorts
+      - name: Push brain-new (only the videos made in this run; small, so it is safe to fetch)
+        run: |
+          mkdir -p nw/shorts
+          cat parts/done_*.txt 2>/dev/null | while read id; do
+            cp pv/out/$id.mp4 nw/ 2>/dev/null || cp pv/out/shorts/$id.mp4 nw/shorts/ 2>/dev/null || true; done
+          ls -la nw nw/shorts
+          cd nw && [ -n "$(find . -name '*.mp4')" ] || exit 0
+          git init -q && git checkout -q -b brain-new
+          git config user.name "render-bot"; git config user.email "render-bot@users.noreply.github.com"
+          git add -A . && git commit -qm "brain: made in run ${{ github.run_id }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:brain-new
       - name: Push brain-previews (latest only)
         run: |
           cd pv
