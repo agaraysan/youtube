@@ -58,7 +58,7 @@ jobs:
           # もう台本がない動画は消す
           for m in pv/out/*.mp4; do [ -e "$m" ] || continue; id=$(basename "$m" .mp4); [ -f "brain/episodes/$id.json" ] || rm -f pv/out/$id.* pv/out/${id}_sheet.jpg; done
           for m in pv/out/shorts/*.mp4; do [ -e "$m" ] || continue; id=$(basename "$m" .mp4); [ -f "brain/shorts/$id.json" ] || rm -f pv/out/shorts/$id.* pv/out/shorts/${id}_sheet.jpg; done
-          ls -la pv/out pv/out/shorts
+          ls -la pv/out pv/out/shorts | tail -3
       - name: Push brain-new (only the videos made in this run; small, so it is safe to fetch)
         run: |
           mkdir -p nw/shorts
@@ -72,6 +72,9 @@ jobs:
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:brain-new
       - name: Push brain-previews (latest only)
         run: |
+          # GitHub は1回の push が2GBをこえると受けつけない。ライブラリに置き終えた動画は mp4 を消し、.hash だけ残す
+          grep -v '^#' brain/delivered.txt | while read id; do rm -f pv/out/$id.mp4 pv/out/${id}_sheet.jpg pv/out/shorts/$id.mp4 pv/out/shorts/${id}_sheet.jpg; done
+          du -sh pv
           cd pv
           git init -q && git checkout -q -b brain-previews
           git config user.name "render-bot"; git config user.email "render-bot@users.noreply.github.com"
