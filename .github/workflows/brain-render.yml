@@ -64,4 +64,10 @@ jobs:
           git init -q && git checkout -q -b brain-previews
           git config user.name "render-bot"; git config user.email "render-bot@users.noreply.github.com"
           git add -A . && git commit -qm "brain previews (latest only)"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:brain-previews
+          # 2GB ほどあるので、GitHub 側が 500 を返すことがある。少し待って3回まで送り直す
+          git config http.postBuffer 524288000
+          for i in 1 2 3; do
+            git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:brain-previews && exit 0
+            echo "push に失敗（$i 回目）。60秒後にやり直します"; sleep 60
+          done
+          exit 1
