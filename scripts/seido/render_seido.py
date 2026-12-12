@@ -7,7 +7,7 @@ seido/<id>.json の形（くわしくは seido/README.md）
   sources: {"key": {"label": "財務省「…」", "url": "https://…"}}
   meta: {title, description, tags}, thumb: {lines: [...], flags: [...]}
   scenes: [{type, say: [文, ...], source: "key" か ["key", ...], ...}]
-    type: title / chapter / compare / bars / list / big / table / flow / outro
+    type: title / chapter / compare / bars / list / big / table / flow / outro / photo（写真に一言：photo=p1 など, label, text, sub）
   文の中の {…} は赤く強調（見出し・字幕・大きな文字）。「字幕|読み」と書くと読みだけ変えられる。
 声は seido/voice/<id>/<hash>.m4a（scripts/seido/voices.py が Actions で作る）。無ければ無音で長さを見積もる。
 使い方: render_seido.py seido/<id>.json 出力フォルダー [--stills 秒,秒,...] [--thumb]
@@ -273,7 +273,7 @@ class Look:
             self.src_y = 1056
 
 
-def background(look, ep):
+def background(look, ep, idx=0):
     W, H = look.W, look.H
     im = Image.new("RGBA", (W, H), PAPER + (255,))
     d = ImageDraw.Draw(im)
@@ -284,7 +284,7 @@ def background(look, ep):
             d.ellipse((x - 1, y - 1, x + 1, y + 1), fill=(228, 225, 218))
     ctx = Ctx(im, 99)
     if look.v:
-        hp = short_header_photo(look, ep, im)
+        hp = short_header_photo(look, ep, im, idx)
         ctx.rrect(W / 2 - 300, 96, 600, 64, 32, fill=WHITE, shadow=6)
         d.ellipse((W / 2 - 262, 115, W / 2 - 236, 141), fill=RED)
         ctx.text(W / 2 + 14, 128, CHANNEL, 32, INK, "bold", "mm")
@@ -326,6 +326,8 @@ def scene_photo(ep, sc, look):
         return None
     if sc["type"] == "title":
         return photo_path(ep, "t")
+    if sc["type"] == "photo":
+        return photo_path(ep, sc.get("photo", "p1"))
     if sc["type"] == "chapter":
         return photo_path(ep, f"c{(int(sc['num']) - 1) % 3 + 1}")
     return None
@@ -368,9 +370,9 @@ def photo_background(look, ep, path, t, T):
     return im
 
 
-def short_header_photo(look, ep, im):
-    """ショートの上の見出しの裏に写真を敷く（静止）。"""
-    path = photo_path(ep, "s")
+def short_header_photo(look, ep, im, idx=0):
+    """ショートの上の見出しの裏に写真を敷く（静止）。場面ごとに s, s2, s3 を使い分ける（無ければ s）。"""
+    path = (photo_path(ep, ["s", "s2", "s3"][min(idx, 2)]) if idx else None) or photo_path(ep, "s")
     if not path:
         return False
     W = look.W
@@ -450,6 +452,24 @@ def draw_title(ctx, look, sc, T, times):
                 ctx.flag(c, x, fy + r * (fh + 40) + 16 * (1 - p), fh, "lt", p)
                 x += w + gapx
                 k += 1
+
+
+def draw_photo(ctx, look, sc, T, times):
+    """写真の場面（長尺）。写真の上に、ラベル（赤い札）と大きな一言を白で出す。写真が無ければ紙の上に出す。"""
+    W = look.W
+    cy = (look.top + look.bottom) / 2 - 20
+    ink, acc = (WHITE, (255, 210, 63)) if sc.get("_photo") else (INK, RED)
+    p0, p1 = ctx.ap(0.1), ctx.ap(0.35, 0.5)
+    if sc.get("label"):
+        sp = text_sprite(sc["label"], 44, WHITE, "bold")
+        kw, kh = sp.width + 60, sp.height + 26
+        ky = cy - 200
+        ctx.rrect(W / 2 - kw / 2, ky, kw, kh, kh // 2, fill=RED, a=p0)
+        ctx.paste(sp, W / 2 - sp.width / 2, ky + 13, p0)
+    ctx.lines(W / 2, cy + 30 + 16 * (1 - p1), sc["text"], sc.get("size", 92), ink, "black", maxw=W - 220, lh=1.22, anchor="mm", a=p1, acc=acc)
+    if sc.get("sub"):
+        p2 = ctx.ap(0.8)
+        ctx.lines(W / 2, cy + 190, sc["sub"], 44, ink, "bold", maxw=W - 300, anchor="mt", a=p2)
 
 
 def draw_chapter(ctx, look, sc, T, times):
@@ -772,7 +792,7 @@ def draw_point(ctx, look, sc, T, times):
         ctx.paste(im, stamp_xy[0] - im.width / 2, stamp_xy[1] - im.height / 2, p)
 
 
-DRAW = {"point": draw_point, "title": draw_title, "chapter": draw_chapter, "compare": draw_compare, "bars": draw_bars, "list": draw_list,
+DRAW = {"point": draw_point, "photo": draw_photo, "title": draw_title, "chapter": draw_chapter, "compare": draw_compare, "bars": draw_bars, "list": draw_list,
         "big": draw_big, "table": draw_table, "flow": draw_flow, "outro": draw_outro}
 
 
@@ -876,7 +896,7 @@ def render_scene(args):
     sc = pl["scene"]
     T = pl["frames"] / FPS
     times = [c[0] for c in pl["clips"]]
-    bg = background(look, ep)
+    bg = background(look, ep, idx)
     photo = scene_photo(ep, sc, look)
     if photo:
         sc["_photo"] = True
@@ -913,14 +933,14 @@ def render_scene(args):
 
 
 def still(ep, look, t_global, plans):
-    for pl in plans:
+    for idx, pl in enumerate(plans):
         if pl["start"] <= t_global * FPS < pl["start"] + pl["frames"]:
             t = t_global - pl["start"] / FPS
             sc = pl["scene"]
             photo = scene_photo(ep, sc, look)
             if photo:
                 sc["_photo"] = True
-            im = photo_background(look, ep, photo, t, pl["frames"] / FPS) if photo else background(look, ep)
+            im = photo_background(look, ep, photo, t, pl["frames"] / FPS) if photo else background(look, ep, idx)
             ctx = Ctx(im, t, instant=bool(sc.get("instant")))
             DRAW[sc["type"]](ctx, look, sc, pl["frames"] / FPS, [c[0] for c in pl["clips"]])
             draw_source(ctx, look, ep, sc)
