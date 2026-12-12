@@ -26,7 +26,7 @@ jobs:
         id: ${{ fromJSON(needs.list.outputs.ids) }}
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji libraqm0 && pip install -q pillow numpy
+      - run: (sudo apt-get update -qq || true) && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji libraqm0 && pip install -q pillow numpy
       - name: Noto Sans JP
         run: mkdir -p ~/fonts && cd ~/fonts && npm pack -q @expo-google-fonts/noto-sans-jp && tar xzf *.tgz
       - name: Render
