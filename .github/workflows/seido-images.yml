@@ -24,6 +24,12 @@ jobs:
         run: |
           python3 scripts/codex_auth.py load
           python3 scripts/codex_auth.py refresh
+      - name: Codex model (GPT-6.3 Astra, reasoning high)
+        # 12/12 あがさんの指定：Codex はすべて GPT-6.3 Astra・推論「高」で使う
+        run: |
+          mkdir -p ~/.codex
+          printf 'model = "gpt-6.3-astra"\nmodel_reasoning_effort = "high"\n' >> ~/.codex/config.toml
+          cat ~/.codex/config.toml
       - name: Generate
         run: |
           git config user.name "github-actions[bot]"

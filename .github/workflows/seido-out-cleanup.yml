@@ -1,0 +1,17 @@
+name: seido-out-cleanup
+# 受け取り済みの一時的な枝 seido-out/<id> を消す。seido/render/fetched.json（IDの配列）を push すると動く。
+on:
+  push:
+    paths: ["seido/render/fetched.json"]
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: seido/render/fetched.json, sparse-checkout-cone-mode: false }
+      - run: |
+          for id in $(python3 -c 'import json;print(" ".join(json.load(open("seido/render/fetched.json"))))'); do
+            git push -q origin --delete "seido-out/$id" 2>/dev/null && echo "deleted $id" || true
+          done
