@@ -1,5 +1,5 @@
 name: codex-brain-image
-# 頭の体操の絵（requests/brain_images/*.json）を Codex で作る。数が多いので4台で手分けする（ふつうの codex-image とは別の列）。
+# 頭の体操の絵（requests/brain_images/*.json）を Codex で作る。数が多いので8台で手分けする（ふつうの codex-image とは別の列）。
 on:
   push:
     paths: ["requests/brain_images/*.json"]
@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 150
     strategy:
       fail-fast: false
-      matrix: { shard: [0, 1, 2, 3] }
+      matrix: { shard: [0, 1, 2, 3, 4, 5, 6, 7] }
     concurrency: { group: "codex-brain-${{ matrix.shard }}", cancel-in-progress: false }
     steps:
       - uses: actions/checkout@v4
@@ -29,8 +29,11 @@ jobs:
           python3 scripts/codex_auth.py refresh
       - name: Generate
         if: env.SKIP != '1'
-        env: { REQ_DIR: requests/brain_images, SHARD: "${{ matrix.shard }}", NSHARD: "4" }
-        run: python3 scripts/codex_image.py
+        env: { REQ_DIR: requests/brain_images, SHARD: "${{ matrix.shard }}", NSHARD: "8", PUSH_EACH: "1", BRANCH: "${{ github.ref_name }}" }
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 scripts/codex_image.py
       - name: Save results
         if: always() && env.SKIP != '1'
         run: |
@@ -38,7 +41,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/generated
           git diff --cached --quiet || git commit -m "Add generated brain images from Codex (shard ${{ matrix.shard }})"
-          for i in 1 2 3 4 5 6 7 8; do git pull --rebase -q && git push && break; sleep $((i * 9)); done
+          for i in 1 2 3 4 5 6 7 8; do (git pull --rebase -X ours -q || { git rebase --abort; false; }) && git push && break; sleep $((i * 9)); done
       - name: Save the Codex key back
         if: always() && env.SKIP != '1'
         env: { CODEX_AUTH_KEY: "${{ secrets.OPENAI_API_KEY }}" }

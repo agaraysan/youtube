@@ -6,18 +6,51 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 import os
 REQ = ROOT / os.environ.get("REQ_DIR", "requests/images")
 SHARD, NSHARD = int(os.environ.get("SHARD", 0)), int(os.environ.get("NSHARD", 1))  # 何台かで手分けするとき
+PUSH_EACH, BRANCH = os.environ.get("PUSH_EACH") == "1", os.environ.get("BRANCH", "")
 OUT = ROOT / "assets" / "generated"
 MEDIA = {".png", ".jpg", ".jpeg", ".webp", ".gif"}
 sys.path.insert(0, str(ROOT / "scripts" / "render"))
 
 
+def on_remote(rid):
+    """ほかの台がもう作って push した絵なら True（PUSH_EACH のときだけ見る）。"""
+    if not PUSH_EACH:
+        return False
+    subprocess.run(["git", "fetch", "-q", "origin", BRANCH], cwd=ROOT)
+    return subprocess.run(["git", "cat-file", "-e", f"FETCH_HEAD:assets/generated/{rid}/result.json"], cwd=ROOT,
+                          stderr=subprocess.DEVNULL).returncode == 0
+
+
+def push_one(rid):
+    """1枚できるたびに保存する（ほかの台と重ならないように）。"""
+    if not PUSH_EACH:
+        return
+    sh = lambda *a: subprocess.run(list(a), cwd=ROOT).returncode
+    sh("git", "add", f"assets/generated/{rid}")
+    if sh("git", "diff", "--cached", "--quiet") == 0:
+        return
+    sh("git", "commit", "-q", "-m", f"Add generated brain image {rid}")
+    for i in range(6):
+        if sh("git", "pull", "--rebase", "--autostash", "-X", "ours", "-q", "origin", BRANCH) != 0:
+            sh("git", "rebase", "--abort")
+        elif sh("git", "push", "-q", "origin", f"HEAD:{BRANCH}") == 0:
+            return
+        import time; time.sleep(5 * (i + 1))
+
+
+def shard_of(name):
+    import zlib
+    return zlib.crc32(name.encode()) % NSHARD  # 依頼が増えても受け持ちが変わらない
+
+
 def pending():
-    for k, p in enumerate(sorted(REQ.glob("*.json"))):
-        if k % NSHARD != SHARD:
+    for p in sorted(REQ.glob("*.json")):
+        if shard_of(p.stem) != SHARD:
             continue
         r = json.loads(p.read_text(encoding="utf-8"))
-        if not (OUT / r["id"] / "result.json").exists():
-            yield r
+        if (OUT / r["id"] / "result.json").exists() or on_remote(r["id"]):
+            continue
+        yield r
 
 
 def run_codex(r, out, feedback=""):
@@ -73,6 +106,7 @@ def main():
             "id": r["id"], "status": status, "via": via, "codex_returncode": rc, "files": sorted(files), "check": check,
             "at_utc": datetime.datetime.utcnow().isoformat() + "Z"}, ensure_ascii=False, indent=1), encoding="utf-8")
         print(r["id"], status, via, files)
+        push_one(r["id"])
         done += 1
     print("processed", done)
 
