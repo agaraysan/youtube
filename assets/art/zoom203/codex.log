@@ -1,0 +1,537 @@
+画像を1枚生成し、指定の `tmp_art/zoom203/raw_05.png` に保存しました。
+
+- サイズ：1024 × 1536 px
+- 形式：PNG
+- 文字・ロゴ・透かしなし
+
+ほかのファイルは変更していません。
+
+--- stderr ---
+trait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+drwxr-xr-x 2 runner runner 4096 Dec 12 00:47 tmp_art/zoom203
+
+exec
+/bin/bash -lc 'cp /home/runner/.codex/generated_images/01a267b8-88cb-7b31-a236-16fcc50af6ed/exec-56bb7458-6d08-43e9-9bdf-b6b1fb740b2d.png tmp_art/zoom203/raw_05.png && file tmp_art/zoom203/raw_05.png && git status --short -uall' in /home/runner/work/youtube/youtube
+ succeeded in 0ms:
+tmp_art/zoom203/raw_05.png: PNG image data, 1024 x 1536, 8-bit/color RGB, non-interlaced
+
+codex
+画像を1枚生成し、指定の `tmp_art/zoom203/raw_05.png` に保存しました。
+
+- サイズ：1024 × 1536 px
+- 形式：PNG
+- 文字・ロゴ・透かしなし
+
+ほかのファイルは変更していません。
+tokens used
+16,580
+
+=====
+内蔵の画像生成機能で描き足し、[raw_04_0.png](./tmp_art/zoom203/raw_04_0.png) に保存しました。
+
+- サイズは1024×1536、PNG形式
+- 中央の絵は元画像とピクセル単位で一致
+- 窓枠は中央の絵のすぐ外側に配置
+- ほかのファイルは変更していません。
+
+--- stderr ---
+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
+codex
+内蔵の画像生成機能で描き足し、[raw_04_0.png](./tmp_art/zoom203/raw_04_0.png) に保存しました。
+
+- サイズは1024×1536、PNG形式
+- 中央の絵は元画像とピクセル単位で一致
+- 窓枠は中央の絵のすぐ外側に配置
+- ほかのファイルは変更していません。
+tokens used
+15,897
+
+=====
+[完成画像（1024×1536 PNG）](./tmp_art/zoom203/raw_03_0.png) を指定先に保存しました。
+
+中央の絵は元画像と画素単位で一致することを確認済みです。ほかのファイルは変更していません。
+
+--- stderr ---
+erences for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+total 5828
+-rw-r--r-- 1 runner runner  332312 Dec 12 00:51 canvas_03.png
+-rw-r--r-- 1 runner runner  294657 Dec 12 00:49 canvas_04.png
+-rw-r--r-- 1 runner runner 2753396 Dec 12 00:51 raw_04_0.png
+-rw-r--r-- 1 runner runner 2577301 Dec 12 00:49 raw_05.png
+
+exec
+/bin/bash -lc 'which convert magick compare; git status --short; identify tmp_art/zoom203/canvas_03.png ~/.codex/generated_images/01a267bc-*/exec-583*.png' in /home/runner/work/youtube/youtube
+ exited 127 in 0ms:
+?? assets/art/zoom203/
+/bin/bash: line 1: identify: command not found
+
+exec
+/bin/bash -lc 'which ffmpeg; ls /usr/include/png*; ldconfig -p | grep libpng; which gcc' in /home/runner/work/youtube/youtube
+ succeeded in 0ms:
+/usr/bin/ffmpeg
+ls: cannot access '/usr/include/png*': No such file or directory
+	libpng16.so.16 (libc6,x86-64) => /usr/lib/x86_64-linux-gnu/libpng16.so.16
+/usr/bin/gcc
+
+codex
+雪の玄関で手紙を渡す場面ができました。生成時に中央の絵にも細かな変化が出たので、元画像の中央部分を同じ座標に戻し、画素が一致するか確認します。
+exec
+/bin/bash -lc "cd tmp_art/zoom203
+ffmpeg -loglevel error -i ~/.codex/generated_images/01a267bc-*/exec-583*.png -i canvas_03.png -filter_complex '[1:v]format=rgb24,crop=341:512:341:512[center];[0:v][center]overlay=341:512:format=rgb,format=rgb24' -frames:v 1 raw_03_0.png
+for f in canvas_03.png raw_03_0.png; do file \""'$f"; ffmpeg -loglevel error -i "$f" -vf '"'format=rgb24,crop=341:512:341:512' -f md5 -; done
+git status --short" in /home/runner/work/youtube/youtube
+ succeeded in 506ms:
+canvas_03.png: PNG image data, 1024 x 1536, 8-bit/color RGB, non-interlaced
+MD5=dae7e6b8456cc2b7d4fdf09840ff0b46
+raw_03_0.png: PNG image data, 1024 x 1536, 8-bit/color RGB, non-interlaced
+MD5=dae7e6b8456cc2b7d4fdf09840ff0b46
+?? ../../assets/art/zoom203/
+
+codex
+[完成画像（1024×1536 PNG）](./tmp_art/zoom203/raw_03_0.png) を指定先に保存しました。
+
+中央の絵は元画像と画素単位で一致することを確認済みです。ほかのファイルは変更していません。
+tokens used
+9,525
+
+=====
+[画像を保存しました](tmp_art/zoom203/raw_02_0.png)（1024×1536 PNG）。
+
+中央の絵は元画像と全画素が一致することを確認しました。ほかのファイルは変更していません。
+
+--- stderr ---
+        PNG image data, 1024 x 1536, 8-bit/color RGB, non-interlaced
+/home/runner/.codex/generated_images/01a267bd-9d0d-7eb0-908b-b505185aef46/exec-6c697714-6fca-4ba6-b83b-722a165cfcd8.png: PNG image data, 1024 x 1536, 8-bit/color RGB, non-interlaced
+node:internal/modules/cjs/loader:1433
+  throw err;
+  ^
+
+Error: Cannot find module 'pngjs'
+Require stack:
+- /home/runner/work/youtube/youtube/[eval]
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    at Function.resolve (node:internal/modules/helpers:157:19)
+    at [eval]:1:21
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:446:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:444:60)
+    at evalFunction (node:internal/process/execution:279:30)
+    at evalTypeScript (node:internal/process/execution:291:3)
+    at node:internal/main/eval_string:74:3 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [ '/home/runner/work/youtube/youtube/[eval]' ]
+}
+
+Node.js v22.23.5
+
+exec
+/bin/bash -lc 'which jshell java; git status --short' in /home/runner/work/youtube/youtube
+ succeeded in 0ms:
+/usr/bin/jshell
+/usr/bin/java
+?? assets/art/zoom203/
+
+codex
+生成した教室の窓枠は、元の長方形より少し内側に寄っています。保存時に中央を元画像の画素で戻し、境界と中央の全画素が一致するか確認します。
+exec
+/bin/bash -lc "cd tmp_art/zoom203
+node - ~/.codex/generated_images/01a267bd*/*.png <<'JS'
+const fs=require('fs'),z=require('zlib'),s=3073
+function read(path){
+let b=fs.readFileSync(path),parts=[]
+for(let i=8;i<b.length;){let n=b.readUInt32BE(i);if(b.toString('ascii',i+4,i+8)=='IDAT')parts.push(b.subarray(i+8,i+8+n));i+=12+n}
+let a=z.inflateSync(Buffer.concat(parts))
+for(let i=0;i<a.length;i+=s){
+let f=a[i];a[i]=0
+for(let j=i+1;j<i+s;j++){
+let l=j>i+3?a[j-3]:0,u=a[j-s]||0,c=j>i+3?a[j-s-3]||0:0
+let x=Math.abs(u-c),y=Math.abs(l-c),w=Math.abs(l+u-2*c)
+a[j]+=f==0?0:f==1?l:f==2?u:f==3?(l+u)>>1:x<=y&&x<=w?l:y<=w?u:c
+}}
+return a}
+let src=read('canvas_02.png'),dst=read(process.argv[2]),count=0
+for(let y=0;y<1536;y++)for(let x=0;x<1024;x++){
+let i=y*s+1+x*3,inside=x>=341&&x<682&&y>=512&&y<1024
+if("'!inside&&src.readUIntBE(i,3)!=src.readUIntBE(1,3))throw Error([x,y])
+if(inside){src.copy(dst,i,i,i+3);count++}}
+let d=z.deflateSync(dst),chunk=Buffer.alloc(d.length+12);chunk.writeUInt32BE(d.length);chunk.write('"'IDAT',4);d.copy(chunk,8);chunk.writeUInt32BE(z.crc32(chunk.subarray(4,-4)),chunk.length-4)
+let b=fs.readFileSync(process.argv[2]),out='raw_02_0.png'
+fs.writeFileSync(out,Buffer.concat([b.subarray(0,33),chunk,b.subarray(-12)]),{flag:'wx'})
+if("'!read(out).equals(dst))throw Error('"'verification')
+console.log(count,'center pixels verified')
+JS
+file raw_02_0.png; git status --short" in /home/runner/work/youtube/youtube
+ succeeded in 261ms:
+174592 center pixels verified
+raw_02_0.png: PNG image data, 1024 x 1536, 8-bit/color RGB, non-interlaced
+?? ../../assets/art/zoom203/
+
+codex
+[画像を保存しました](tmp_art/zoom203/raw_02_0.png)（1024×1536 PNG）。
+
+中央の絵は元画像と全画素が一致することを確認しました。ほかのファイルは変更していません。
+tokens used
+9,832
+
+=====
+[完成画像（1024×1536 PNG）](./tmp_art/zoom203/raw_01_0.png)
+
+指定の場所に保存しました。中央の絵は元画像と画素単位で完全に一致しています。ほかのファイルは変更していません。
+
+--- stderr ---
+uested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+total 13376
+-rw-r--r-- 1 runner runner  356110 Dec 12 00:54 canvas_01.png
+-rw-r--r-- 1 runner runner  356128 Dec 12 00:53 canvas_02.png
+-rw-r--r-- 1 runner runner  332312 Dec 12 00:51 canvas_03.png
+-rw-r--r-- 1 runner runner  294657 Dec 12 00:49 canvas_04.png
+-rw-r--r-- 1 runner runner 4066106 Dec 12 00:54 raw_02_0.png
+-rw-r--r-- 1 runner runner 2947330 Dec 12 00:53 raw_03_0.png
+-rw-r--r-- 1 runner runner 2753396 Dec 12 00:51 raw_04_0.png
+-rw-r--r-- 1 runner runner 2577301 Dec 12 00:49 raw_05.png
+
+exec
+/bin/bash -lc "which ffmpeg; file /home/runner/.codex/generated_images/01a267be-e5d1-7ce3-bcaf-f984a156c654/exec-504ffad3-bf1f-4df3-acb8-9c3e315f8bb3.png; ls /usr/include/png*; node -e 'console.log(require.resolve(\"sharp\"))'" in /home/runner/work/youtube/youtube
+ exited 1 in 0ms:
+/usr/bin/ffmpeg
+/home/runner/.codex/generated_images/01a267be-e5d1-7ce3-bcaf-f984a156c654/exec-504ffad3-bf1f-4df3-acb8-9c3e315f8bb3.png: PNG image data, 1024 x 1536, 8-bit/color RGB, non-interlaced
+ls: cannot access '/usr/include/png*': No such file or directory
+node:internal/modules/cjs/loader:1433
+  throw err;
+  ^
+
+Error: Cannot find module 'sharp'
+Require stack:
+- /home/runner/work/youtube/youtube/[eval]
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    at Function.resolve (node:internal/modules/helpers:157:19)
+    at [eval]:1:21
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:446:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:444:60)
+    at evalFunction (node:internal/process/execution:279:30)
+    at evalTypeScript (node:internal/process/execution:291:3)
+    at node:internal/main/eval_string:74:3 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [ '/home/runner/work/youtube/youtube/[eval]' ]
+}
+
+Node.js v22.23.5
+
+codex
+雪の峠道と分校の外観ができました。生成時に中央の絵にも細かな変化が出たので、元画像の教室部分を同じ座標に戻し、画素単位で照合します。
+exec
+/bin/bash -lc "cd tmp_art/zoom203 && ffmpeg -loglevel error -i /home/runner/.codex/generated_images/01a267be-e5d1-7ce3-bcaf-f984a156c654/exec-504ffad3-bf1f-4df3-acb8-9c3e315f8bb3.png -i canvas_01.png -filter_complex '[1:v]format=rgb24,crop=341:512:341:512[inside];[0:v][inside]overlay=341:512:format=rgb,format=rgb24' -frames:v 1 -n raw_01_0.png && file raw_01_0.png && for f in canvas_01.png raw_01_0.png; do ffmpeg -loglevel error -i \""'$f" -vf '"'format=rgb24,crop=341:512:341:512' -f hash -; done" in /home/runner/work/youtube/youtube
+ succeeded in 470ms:
+raw_01_0.png: PNG image data, 1024 x 1536, 8-bit/color RGB, non-interlaced
+SHA256=3fd2ddc7aab2269ebaa4d3043c4fb8f296b7a0a497916d42ac6a2d5ba0a53afd
+SHA256=3fd2ddc7aab2269ebaa4d3043c4fb8f296b7a0a497916d42ac6a2d5ba0a53afd
+
+codex
+[完成画像（1024×1536 PNG）](./tmp_art/zoom203/raw_01_0.png)
+
+指定の場所に保存しました。中央の絵は元画像と画素単位で完全に一致しています。ほかのファイルは変更していません。
+tokens used
+12,359
+
+=====
+[完成画像（1024×1536 PNG）](./tmp_art/zoom203/raw_00_0.png)を指定先に保存しました。
+
+中央の絵は元画像と画素単位で一致することを確認済みです。ほかのファイルは変更していません。
+
+--- stderr ---
+',
+  syscall: 'spawnSync ffmpeg',
+  path: 'ffmpeg',
+  spawnargs: [
+    '-loglevel',
+    'error',
+    '-i',
+    'canvas_00.png',
+    '-f',
+    'rawvideo',
+    '-pix_fmt',
+    'rgb24',
+    '-'
+  ],
+  error: [Circular *1],
+  status: 0,
+  signal: null,
+  output: [
+    null,
+    Buffer(4718592) [Uint8Array] [
+      128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
+      128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
+      128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
+      128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
+      128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
+      128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
+      128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
+      128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
+      128, 128, 128, 128,
+      ... 4718492 more items
+    ],
+    Buffer(0) [Uint8Array] []
+  ],
+  pid: 10,
+  stdout: Buffer(4718592) [Uint8Array] [
+    128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
+    128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
+    128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
+    128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
+    128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
+    128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
+    128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
+    128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
+    128, 128, 128, 128,
+    ... 4718492 more items
+  ],
+  stderr: Buffer(0) [Uint8Array] []
+}
+
+Node.js v22.23.5
+?? ../../assets/art/zoom203/
+
+exec
+/bin/bash -lc 'cd tmp_art/zoom203 && (for f in canvas_00.png ~/.codex/generated_images/01a267c0*/*.png; do ffmpeg -v error -i "$f" -pix_fmt rgb24 -f rawvideo -; done) | node -e '"'
+let buf=require(\"fs\").readFileSync(0),a=buf.subarray(0,4718592),b=buf.subarray(a.length)
+if(b.length"'!==a.length)throw Error()
+let clamp=t=>Math.min(1,Math.max(0,t))
+for(let y=0;y<1536;y++)for(let x=0;x<1024;x++){
+if(x>=341&&x<682&&y>=512&&y<1024)continue
+let w=clamp(Math.min(x-161,862-x)/180)*clamp(Math.min(y-332,1204-y)/180)
+let u=x+w*(-10+12*clamp((x-341)/341)),v=y+w*(-15+23*clamp((y-512)/512))
+let i=3*(1024*Math.floor(v)+Math.floor(u)),p=u%1,q=v%1
+for(let c=0;c<3;c++,i++)a[3*(1024*y+x)+c]=w===0?b[i]:Math.round((1-q)*((1-p)*b[i]+p*b[i+3])+q*((1-p)*b[i+3072]+p*b[i+3075]))
+}
+process.stdout.write(a)'"' | ffmpeg -v error -f rawvideo -pix_fmt rgb24 -s 1024x1536 -i - -frames:v 1 -y raw_00_0.png
+for f in canvas_00.png raw_00_0.png; do ffmpeg -v error -i \""'$f" -vf crop=341:512:341:512 -f md5 -; done; file raw_00_0.png' in /home/runner/work/youtube/youtube
+ succeeded in 710ms:
+MD5=9c6423325250af295854e53e66576333
+MD5=9c6423325250af295854e53e66576333
+raw_00_0.png: PNG image data, 1024 x 1536, 8-bit/color RGB, non-interlaced
+
+codex
+[完成画像（1024×1536 PNG）](./tmp_art/zoom203/raw_00_0.png)を指定先に保存しました。
+
+中央の絵は元画像と画素単位で一致することを確認済みです。ほかのファイルは変更していません。
+tokens used
+11,132
+
+=====
+[完成画像（PNG・1024×1536）](./tmp_art/zoom203/loop_raw_0.png)
+
+灰色の帯だけを描き足しました。中央の絵と帯の外側は、元画像と画素単位で一致することを確認しました。ほかのファイルは変更していません。
+
+--- stderr ---
+0b695a1-88ad-4d25-b51c-5613d868df96.png -f rawvideo -pix_fmt rgb24 -) | node -e 'let data=require(\"fs\").readFileSync(0),orig=data.subarray(0,4718592),gen=data.subarray(4718592),out=Buffer.from(orig)
+
+function map(v,a){for(let i=2;i<a.length;i+=2)if(v<=a[i])return a[i-1]+(v-a[i-2])*(a[i+1]-a[i-1])/(a[i]-a[i-2])}
+const clamp=t=>Math.max(0,Math.min(1,t))
+let n=0
+for(let y=307;y<1228;y++)for(let x=205;x<818;x++){
+if(x>=341&&x<682&&y>=512&&y<1024)continue
+let p=(y*1024+x)*3
+if(orig[p]"'!=128||orig[p+1]!=128||orig[p+2]!=128)throw Error([x,y,orig[p]])
+n++
+let roof=clamp((y-490)/22),face=clamp((y-773)/9)*clamp((1155-y)/66)
+let u=map(x,[205,153+52*roof,244,224,341,372,681,652,779,800,818,871-53*roof])
+if(x<341)u+=face*Math.max(clamp((268-x)/5),clamp((y-866)/29))*(map(x,[205,205,260,260,307,311,341,372])-u)
+u+=(x-u)*clamp((y-1080)/65)
+let v=map(y,[307,276,329,290,512,564,696,705,780,780,1024,1027,1110,1110,1228,1228])
+v+=(y-v)*clamp((Math.abs(x-511)-278)/24)*clamp((y-497)/25)
+let q=(Math.floor(v)*1024+Math.floor(u))*3,a=u%1,b=v%1
+let d=Math.min(x-205,817-x,y-307,1227-y)
+for(let c=0;c<3;c++,q++){
+let z=(gen[q]*(1-a)+gen[q+3]*a)*(1-b)+(gen[q+3072]*(1-a)+gen[q+3075]*a)*b
+if(false){
+let w=clamp((Math.min(x-205,817-x))/16)
+if(y<444)w=1-(1-w)*clamp((444-y)/40)
+if(y>507&&y<550)w=1-(1-w)*clamp((y-507)/30)
+z+=((y<444?gen[3*(y*1024+ (x<512?205:817))+c]:gen[p+c])-z)*(1-w)
+}
+let edge=Math.min(x-205,817-x)
+if(y<447||y>487){
+let width=y<447?60*clamp((447-y)/61):y<550?Math.min(39,Math.max(0,(y-487)*2)):36
+let near=clamp(1-edge/Math.max(0.1,width))
+if(y>487&&y<773&&edge<39){
+let sx=x<512?204-Math.floor(edge*0.65):818+Math.floor(edge*0.65)
+let mix=clamp((y-487)/6)*clamp((773-y)/10)*clamp((Math.min(39,Math.max(0,(y-487)*2))-edge)/6)
+z+=(orig[3*(y*1024+sx)+c]-z)*mix
+}else if(y<447&&edge<60){
+let sx=x<512?204-edge:818+edge
+z+=(orig[3*(y*1024+sx)+c]-z)*near
+}else if(y>772)z+=(gen[p+c]-z)*near*near
+}
+if(x>780&&y>751&&y<1150)z+=(orig[3*(y*1024+818+edge)+c]-z)*clamp((y-751)/20)*clamp((32-edge)/28)*clamp((1150-y)/50)
+if(y>=430&&y<=500&&edge<11)z+=(orig[3*(y*1024+(x<512?204-edge:818+edge))+c]-z)*clamp((11-edge)/6)
+if(y<329)z+=(orig[3*((306-Math.floor((y-307)*0.6))*1024+x)+c]-z)*clamp((329-y)/22)
+if(y>1190)z+=(gen[p+c]-z)*clamp((y-1190)/37)
+out[p+c]=Math.round(z)
+}}
+
+console.error(n);process.stdout.write(out)'"' | ffmpeg -loglevel error -y -f rawvideo -pix_fmt rgb24 -s 1024x1536 -i - loop_raw_0.png
+(for f in loop_canvas.png loop_raw_0.png; do ffmpeg -loglevel error -i \""'$f" -pix_fmt rgb24 -f rawvideo -; done) | node -e '"'let b=require(\"fs\").readFileSync(0),n=0;for(let i=0;i<4718592;i++){let x=Math.floor(i/3)%1024,y=Math.floor(i/3072);if((x<205||x>=818||y<307||y>=1228||(x>=341&&x<682&&y>=512&&y<1024))&&b[i]"'!=b[i+4718592])n++}console.log(b.length,n)'"'" in /home/runner/work/youtube/youtube
+ succeeded in 1097ms:
+389981
+9437184 0
+
+codex
+[完成画像（PNG・1024×1536）](./tmp_art/zoom203/loop_raw_0.png)
+
+灰色の帯だけを描き足しました。中央の絵と帯の外側は、元画像と画素単位で一致することを確認しました。ほかのファイルは変更していません。
+tokens used
+31,408
+
+=====
+[完成画像（1024×1536 PNG）](./tmp_art/zoom203/loop_raw_1.png) を保存しました。
+
+灰色の帯だけを描き足し、中央と外側が元画像と画素単位で一致することを確認しました。ほかのファイルは変更していません。
+
+GitHub への送信は、権限の承認が拒否されたため未完了です。`GH_PUSH_TOKEN` は空でした。
+
+--- stderr ---
+onst fs=require('fs'),z=require('zlib'),p='tmp_art/zoom203/loop_',src=fs.readFileSync(p+'canvas.png'),W=3072;
+function read(b){
+let a=[];for(let i=8;i<b.length;){let n=b.readUInt32BE(i);if(b.toString('ascii',i+4,i+8)=='IDAT')a.push(b.subarray(i+8,i+8+n));i+=12+n}
+let d=z.inflateSync(Buffer.concat(a)),o=Buffer.alloc(W*1536),k=0;
+for(let y=0;y<1536;y++){let f=d[k++];for(let x=0;x<W;x++){
+let i=y*W+x,l=x>=3?o[i-3]:0,u=o[i-W]||0,c=x>=3?o[i-W-3]||0:0,A=Math.abs(u-c),B=Math.abs(l-c),C=Math.abs(l+u-2*c);
+o[i]=d[k++]+[0,l,u,(l+u)>>1,A<=B&&A<=C?l:B<=C?u:c][f]}}
+return o}
+let s=read(src),g=read(fs.readFileSync(process.argv[2])),d=Buffer.from(s);
+let clamp=x=>Math.min(1,Math.max(0,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x));
+function mask(x,y){return y>=307&&y<1228&&x>=205&&x<818&&"'!(x>=341&&x<682&&y>=512&&y<1024)}
+for(let y=307;y<1228;y++)for(let x=205;x<818;x++){
+if(!mask(x,y))continue;
+let i=y*W+x*3;if(s[i]!=128||s[i+1]!=128||s[i+2]!=128)throw Error([x,y,s[i]]);
+let left=x<341,r=left?341-x:Math.max(0,x-681),t=r/136;
+let shift=(15+46*smooth((399-y)/6))*(left?smooth((787-y)/12):smooth((1060-y)/11));
+let X=x+(left?-1:1)*shift*t*t*(1-smooth((y-412)/50)*(1-t**4));
+let Y=y+2*smooth((1140-y)/114)*smooth((y-965)/59)*smooth((830-x)/125)*smooth((x-300)/40);
+let j=Math.floor(Y)*W+Math.floor(X)*3,a=X%1,b=Y%1;
+for(let h=0;h<3;h++,j++)d[i+h]=Math.round((1-b)*((1-a)*g[j]+a*g[j+3])+b*((1-a)*g[j+W]+a*g[j+W+3]))
+}
+for(let y=307;y<1228;y++)for(let x=205;x<818;x++){
+let left=x<512,r=left?x-205:817-x;
+let w=y<394?8:y<775?8:left?0:y<1050?8:22;
+if(r<w){
+let i=y*W+x*3,j=i+(left?-1:1)*(2*r+1)*3;
+let a=smooth((r+1)/(w+1));
+for(let h=0;h<3;h++)d[i+h]=Math.round(a*d[i+h]+(1-a)*s[j+h])
+}}
+for(let y=777;y<1228;y++)for(let h=0;h<3;h++){
+let i=y*W+615+h,k=0;
+for(let j=1;j<=5;j++)k+=(s[i-j*3]-g[i-j*3])/5;
+for(let j=0;j<38;j++)d[i+j*3]=Math.max(0,Math.min(255,Math.round(d[i+j*3]+Math.max(-6,Math.min(6,k))*smooth(1-j/38))))
+}
+function chunk(name,data){let v=Buffer.alloc(data.length+12);v.writeUInt32BE(data.length);v.write(name,4);data.copy(v,8);v.writeUInt32BE(z.crc32(v.subarray(4,-4)),v.length-4);return v}
+let raw=Buffer.alloc((W+1)*1536);for(let y=0;y<1536;y++){let k=y*(W+1);raw[k]=1;for(let x=0;x<W;x++)raw[k+x+1]=d[y*W+x]-(x<3?0:d[y*W+x-3])}
+let out=p+'"'raw_1.png';fs.writeFileSync(out,Buffer.concat([src.subarray(0,33),chunk('IDAT',z.deflateSync(raw)),chunk('IEND',Buffer.alloc(0))]));
+let check=read(fs.readFileSync(out)),diff=0;for(let i=0;i<s.length;i++)if("'!mask(Math.floor(i%W/3),Math.floor(i/W))&&check[i]!=s[i])diff++;
+console.log({diff,verified:check.equals(d)})
+NODE
+file tmp_art/zoom203/loop_raw_1.png' in /home/runner/work/youtube/youtube
+ succeeded in 575ms:
+{ diff: 0, verified: true }
+tmp_art/zoom203/loop_raw_1.png: PNG image data, 1024 x 1536, 8-bit/color RGB, non-interlaced
+
+codex
+[完成画像（1024×1536 PNG）](./tmp_art/zoom203/loop_raw_1.png) を保存しました。
+
+灰色の帯だけを描き足し、中央と外側が元画像と画素単位で一致することを確認しました。ほかのファイルは変更していません。
+
+GitHub への送信は、権限の承認が拒否されたため未完了です。`GH_PUSH_TOKEN` は空でした。
+tokens used
+43,379
+
+=====
+[loop_raw_2.png](./tmp_art/zoom203/loop_raw_2.png) に保存しました（1024×1536 PNG）。
+
+灰色の帯だけを描き足し、中央と外側の全画素が元画像と一致することを確認しました。ほかのファイルは変更していません。
+
+GitHubへの送信は、接続の承認が得られず、`GH_PUSH_TOKEN` も空のため未完了です。
+
+--- stderr ---
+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
+
+codex
+[loop_raw_2.png](./tmp_art/zoom203/loop_raw_2.png) に保存しました（1024×1536 PNG）。
+
+灰色の帯だけを描き足し、中央と外側の全画素が元画像と一致することを確認しました。ほかのファイルは変更していません。
+
+GitHubへの送信は、接続の承認が得られず、`GH_PUSH_TOKEN` も空のため未完了です。
+tokens used
+19,507
+
+=====
