@@ -59,8 +59,11 @@ def build(eid, d):
            "sub": f"{d['sub']} {len(qs)}問", "voice": d["intro"].replace("{n}", str(len(qs)))}]
     for i, q in enumerate(qs, 1):
         q = shuffled(eid, i, q)
-        base = {"type": "choice", "big": q["big"], "size": q.get("size", size_for(q["big"])),
-                "options": q["opts"], "correct": q["ok"]}
+        base = {"type": "choice", "options": q["opts"], "correct": q["ok"]}
+        if q.get("image"):  # 絵の問題（Codex の絵。assets/generated/<id> のフォルダ）
+            base["image"] = "assets/generated/" + q["image"]
+        else:
+            base.update(big=q["big"], size=q.get("size", size_for(q["big"])))
         ans = q["opts"][q["ok"]]
         kind = q.get("kind", d["kind"])
         if kind == "read":

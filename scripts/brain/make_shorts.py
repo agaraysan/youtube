@@ -37,7 +37,7 @@ def make(ep, n):
         return None
     opts, c = q["options"], q["correct"]
     base.update(kind="choice", options=opts, correct=c)
-    for k in ("big", "emoji", "big_color", "big_answer"):
+    for k in ("big", "emoji", "big_color", "big_answer", "image"):
         if q.get(k):
             base[k] = q[k]
     st = ep["style"]

@@ -147,7 +147,13 @@ def base_frame(ep, reveal):
         if reveal:
             R.ring(im, x0 + cell * (c0 + 0.5), y0 + cell * (r0 + 0.5), cell * 0.62, acc, 1.6)
     else:
-        if ep.get("emoji"):
+        if ep.get("image"):  # 絵の問題（12/12〜）：上に絵、下に3択
+            src = Image.open(B.ROOT / B.pick(ep["image"])).convert("RGB")
+            w = SAFE_R - SAFE_L
+            h = min(600, w * src.height / src.width)
+            w = h * src.width / src.height
+            R.framed(im, src, ((SAFE_L + SAFE_R) / 2 - w / 2, 470 + (600 - h) / 2, w, h), 28)
+        elif ep.get("emoji"):
             R.shadow_box(im, (SAFE_L + 120, 480, SAFE_R - 120, 1060), 40, (255, 255, 255, 250))
             e = B.emoji(ep["emoji"], 470)
             if not reveal:
