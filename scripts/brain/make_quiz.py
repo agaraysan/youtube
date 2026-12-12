@@ -76,7 +76,8 @@ def build(eid, d):
             say = q.get("say", q["ruby"])
         else:
             base.update(q=q["q"])
-            vq = f"第{i}問。" + q.get("vq", q["q"]).replace("？", "。").replace("「", "").replace("」", "")
+            v = q.get("vq") or (q["q"][:-1] + "、なんでしょう。" if q["q"].endswith("は？") else q["q"])
+            vq = f"第{i}問。" + v.replace("「", "").replace("」", "")
             say = q.get("say", ans)
         vx = q.get("vx", q["note"])
         if q.get("big_answer"):
