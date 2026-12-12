@@ -56,6 +56,8 @@ jobs:
       - name: Install
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-cjk
+          for i in 1 2 3; do command -v ffmpeg >/dev/null && break; sleep 20; sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg fonts-noto-cjk; done
+          command -v ffmpeg   # 入っていなければここで止める（絵を描く前に）
           pip install -q pillow numpy opencv-python-headless
           npm install -g @openai/codex
           if [ "$(jq -r .type art/${{ matrix.id }}.json)" = parallax ]; then
