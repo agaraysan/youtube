@@ -6,6 +6,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 import os
 REQ = ROOT / os.environ.get("REQ_DIR", "requests/images")
 SHARD, NSHARD = int(os.environ.get("SHARD", 0)), int(os.environ.get("NSHARD", 1))  # 何台かで手分けするとき
+# 本人の指定（12/12）：Codex はすべて GPT-6.3 Astra、推論の強さは高（high）
+MODEL, EFFORT = os.environ.get("CODEX_MODEL", "gpt-6.3-astra"), os.environ.get("CODEX_EFFORT", "high")
 PUSH_EACH, BRANCH = os.environ.get("PUSH_EACH") == "1", os.environ.get("BRANCH", "")
 OUT = ROOT / "assets" / "generated"
 MEDIA = {".png", ".jpg", ".jpeg", ".webp", ".gif"}
@@ -59,7 +61,8 @@ def run_codex(r, out, feedback=""):
         f"ファイルを {out} に保存してください。ほかのファイルは変更しないでください。\n"
         f"依頼: {json.dumps(r, ensure_ascii=False)}"
     )
-    cmd = ["codex", "exec", "--sandbox", "workspace-write", "--skip-git-repo-check", task]
+    cmd = ["codex", "exec", "-m", MODEL, "-c", f'model_reasoning_effort="{EFFORT}"',
+           "--sandbox", "workspace-write", "--skip-git-repo-check", task]
     p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=1800)
     (out / "codex.log").write_text(p.stdout[-20000:] + "\n--- stderr ---\n" + p.stderr[-20000:], encoding="utf-8")
     return p.returncode
