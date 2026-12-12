@@ -3,14 +3,18 @@
 import json, pathlib, subprocess, sys, datetime
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-REQ = ROOT / "requests" / "images"
+import os
+REQ = ROOT / os.environ.get("REQ_DIR", "requests/images")
+SHARD, NSHARD = int(os.environ.get("SHARD", 0)), int(os.environ.get("NSHARD", 1))  # 何台かで手分けするとき
 OUT = ROOT / "assets" / "generated"
 MEDIA = {".png", ".jpg", ".jpeg", ".webp", ".gif"}
 sys.path.insert(0, str(ROOT / "scripts" / "render"))
 
 
 def pending():
-    for p in sorted(REQ.glob("*.json")):
+    for k, p in enumerate(sorted(REQ.glob("*.json"))):
+        if k % NSHARD != SHARD:
+            continue
         r = json.loads(p.read_text(encoding="utf-8"))
         if not (OUT / r["id"] / "result.json").exists():
             yield r
