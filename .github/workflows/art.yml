@@ -65,6 +65,12 @@ jobs:
         # 鍵は全ジョブで1つを共有（codex-auth 枝、暗号化）。使い回しで弾かれないように
         env: { CODEX_AUTH_JSON: "${{ secrets.CODEX_AUTH_JSON }}", CODEX_AUTH_KEY: "${{ secrets.OPENAI_API_KEY }}" }
         run: python3 scripts/codex_auth.py load && python3 scripts/codex_auth.py refresh
+      - name: Codex model (GPT-6.3 Astra, reasoning high)
+        # 12/12 あがさんの指定：Codex はすべて GPT-6.3 Astra・推論「高」で使う
+        run: |
+          mkdir -p ~/.codex
+          printf 'model = "gpt-6.3-astra"\nmodel_reasoning_effort = "high"\n' >> ~/.codex/config.toml
+          cat ~/.codex/config.toml
       - name: Make
         run: |
           git pull -q --rebase origin "${GITHUB_REF_NAME}" || true   # 先に終わった実行の素材を取り込む
