@@ -1,11 +1,11 @@
 name: seido-render
 # 制度くらべの動画を、1本ずつ別のジョブで並べて書き出す。seido/render/req.json（IDの配列）を push すると動く。
-# ショートは自動で一緒に作る。結果は成果物（artifact）として7日間置く。
+# ショートは自動で一緒に作る。結果は1本ごとの一時的な枝 seido-out/<id> に置く（受け取ったら枝は消す）。
 on:
   push:
     paths: ["seido/render/req.json"]
 permissions:
-  contents: read
+  contents: write
 jobs:
   list:
     runs-on: ubuntu-latest
@@ -40,5 +40,9 @@ jobs:
             cp out/$v.txt dist/; [ -f out/${v}_thumb.jpg ] && cp out/${v}_thumb.jpg dist/ || true
           done
           ls -la dist
-      - uses: actions/upload-artifact@v4
-        with: { name: "${{ matrix.id }}", path: dist, retention-days: 7, compression-level: 0 }
+      - name: Push to a temporary branch
+        run: |
+          cd dist
+          git init -q -b out && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "seido-out ${{ matrix.id }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/seido-out/${{ matrix.id }}
