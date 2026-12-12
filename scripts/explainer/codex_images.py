@@ -52,7 +52,7 @@ def one(r):
 def main():
     todo = list(C.pending())
     print("pending", len(todo), flush=True)
-    with ThreadPoolExecutor(2) as ex:
+    with ThreadPoolExecutor(4) as ex:
         list(ex.map(one, todo))
     if AUTH_BROKEN.is_set():
         sys.exit(1)
