@@ -284,11 +284,12 @@ def background(look, ep):
             d.ellipse((x - 1, y - 1, x + 1, y + 1), fill=(228, 225, 218))
     ctx = Ctx(im, 99)
     if look.v:
+        hp = short_header_photo(look, ep, im)
         ctx.rrect(W / 2 - 300, 96, 600, 64, 32, fill=WHITE, shadow=6)
         d.ellipse((W / 2 - 262, 115, W / 2 - 236, 141), fill=RED)
         ctx.text(W / 2 + 14, 128, CHANNEL, 32, INK, "bold", "mm")
         if ep.get("short_title"):
-            ctx.lines(W / 2, 290, ep["short_title"], 76, INK, "black", maxw=960, lh=1.22, anchor="mm")
+            ctx.lines(W / 2, 290, ep["short_title"], 76, WHITE if hp else INK, "black", maxw=960, lh=1.22, anchor="mm", acc=(255, 210, 63) if hp else RED)
     else:
         d.ellipse((64, 52, 92, 80), fill=RED)
         ctx.text(106, 66, CHANNEL, 32, INK, "bold", "lm")
@@ -296,6 +297,92 @@ def background(look, ep):
             ctx.text(W - 64, 66, ep["topic"], 30, SUB, "bold", "rm")
         d.line((64, 112, W - 64, 112), fill=LINE, width=2)
     return im
+
+
+# ---------- 写真（Codex で作った画像。assets/generated/<番号>_<枠>/ にあれば使う） ----------
+GEN = ROOT / "assets" / "generated"
+MEDIA = (".png", ".jpg", ".jpeg", ".webp")
+
+
+def photo_path(ep, slot):
+    """slot: t（タイトル・サムネ）, c1〜c3（各章）, s（ショート）。場面に photo があればそれを優先。"""
+    base = ep["id"].split("_")[0]
+    d = GEN / f"{base}_{slot}"
+    if not d.is_dir():
+        return None
+    try:
+        if json.loads((d / "result.json").read_text()).get("status") != "ok":
+            return None
+    except Exception:
+        return None
+    fs = sorted(f for f in d.iterdir() if f.suffix.lower() in MEDIA)
+    return fs[0] if fs else None
+
+
+def scene_photo(ep, sc, look):
+    if look.v:
+        return None
+    if sc.get("photo") is False:
+        return None
+    if sc["type"] == "title":
+        return photo_path(ep, "t")
+    if sc["type"] == "chapter":
+        return photo_path(ep, f"c{(int(sc['num']) - 1) % 3 + 1}")
+    return None
+
+
+@lru_cache(8)
+def _photo_cover(path, W, H, over=1.07):
+    im = Image.open(path).convert("RGB")
+    w, h = int(W * over), int(H * over)
+    r = max(w / im.width, h / im.height)
+    im = im.resize((max(w, int(im.width * r + 0.5)), max(h, int(im.height * r + 0.5))), Image.LANCZOS)
+    x, y = (im.width - w) // 2, (im.height - h) // 2
+    return im.crop((x, y, x + w, y + h))
+
+
+@lru_cache(4)
+def _shade(W, H, top, bottom):
+    a = np.linspace(top, bottom, H, dtype=np.float32)[:, None].repeat(W, 1)
+    return Image.fromarray((a * 255).astype(np.uint8), "L")
+
+
+def photo_background(look, ep, path, t, T):
+    """写真をゆっくり寄せながら（ケン・バーンズ）、暗く沈めて文字を白で読めるようにする。"""
+    W, H = look.W, look.H
+    big = _photo_cover(str(path), W, H)
+    k = 1.0 + 0.06 * min(1.0, max(0.0, t / max(T, 0.1)))  # 1.00→1.06 倍
+    cw, ch = big.width / k, big.height / k
+    x, y = (big.width - cw) / 2, (big.height - ch) / 2
+    im = big.resize((W, H), Image.BILINEAR, box=(x, y, x + cw, y + ch)).convert("RGBA")
+    dark = Image.new("RGBA", (W, H), (10, 16, 30, 255))
+    dark.putalpha(_shade(W, H, 0.55, 0.78))
+    im.alpha_composite(dark)
+    d = ImageDraw.Draw(im)
+    ctx = Ctx(im, 99)
+    d.ellipse((64, 52, 92, 80), fill=RED)
+    ctx.text(106, 66, CHANNEL, 32, WHITE, "bold", "lm")
+    if ep.get("topic"):
+        ctx.text(W - 64, 66, ep["topic"], 30, (220, 226, 236), "bold", "rm")
+    ctx.text(W - 40, 1056, "写真はAIで作ったイメージです", 22, (200, 206, 216), "medium", "rm")
+    return im
+
+
+def short_header_photo(look, ep, im):
+    """ショートの上の見出しの裏に写真を敷く（静止）。"""
+    path = photo_path(ep, "s")
+    if not path:
+        return False
+    W = look.W
+    hh = 430
+    ph = _photo_cover(str(path), W, hh, 1.0)
+    ph = ph.convert("RGBA")
+    dark = Image.new("RGBA", (W, hh), (10, 16, 30, 255))
+    dark.putalpha(_shade(W, hh, 0.45, 0.70))
+    ph.alpha_composite(dark)
+    im.paste(ph, (0, 0))
+    ImageDraw.Draw(im).rectangle((0, hh - 8, W, hh), fill=RED)
+    return True
 
 
 def heading(ctx, look, s, t0=0.0):
@@ -343,7 +430,8 @@ def draw_title(ctx, look, sc, T, times):
         ctx.rrect(W / 2 - kw / 2, ky, kw, kh, kh // 2, fill=RED, a=p0)
         ctx.paste(sp, W / 2 - sp.width / 2, ky + 13, p0)
     size = sc.get("size", 104 if not look.v else 96)
-    ctx.lines(W / 2, cy + 18 * (1 - p1), sc["title"], size, INK, "black", maxw=W - 200, lh=1.22, anchor="mm", a=p1)
+    ink, acc = (WHITE, (255, 210, 63)) if sc.get("_photo") else (INK, RED)
+    ctx.lines(W / 2, cy + 18 * (1 - p1), sc["title"], size, ink, "black", maxw=W - 200, lh=1.22, anchor="mm", a=p1, acc=acc)
     flags = sc.get("flags", [])
     if flags:
         fh = 96 if not look.v else 110
@@ -370,8 +458,9 @@ def draw_chapter(ctx, look, sc, T, times):
     p, p2 = ctx.ap(0.05, 0.5), ctx.ap(0.3, 0.5)
     ctx.text(W / 2, cy - 110 - 20 * (1 - p), f"{int(sc['num']):02d}", 150, RED, "black", "mm", a=p)
     lw = 160 * p
-    ctx.rrect(W / 2 - lw / 2, cy - 18, max(2, lw), 6, 3, fill=INK, a=p)
-    ctx.lines(W / 2, cy + 80 + 16 * (1 - p2), sc["title"], 84 if not look.v else 78, INK, "black", maxw=W - 160, lh=1.2, anchor="mt", a=p2)
+    ink = WHITE if sc.get("_photo") else INK
+    ctx.rrect(W / 2 - lw / 2, cy - 18, max(2, lw), 6, 3, fill=ink, a=p)
+    ctx.lines(W / 2, cy + 80 + 16 * (1 - p2), sc["title"], 84 if not look.v else 78, ink, "black", maxw=W - 160, lh=1.2, anchor="mt", a=p2)
 
 
 def draw_compare(ctx, look, sc, T, times):
@@ -788,6 +877,9 @@ def render_scene(args):
     T = pl["frames"] / FPS
     times = [c[0] for c in pl["clips"]]
     bg = background(look, ep)
+    photo = scene_photo(ep, sc, look)
+    if photo:
+        sc["_photo"] = True
     draw = DRAW[sc["type"]]
     instant = bool(sc.get("instant"))
     col = Ctx(None, 0, collect=True)
@@ -802,8 +894,10 @@ def render_scene(args):
         fade = 1 - ease((t - (T - FADE_OUT)) / FADE_OUT) if not sc.get("hold") else 1.0
         ci, cap = caption_at(pl["clips"], t, look)
         key = (ci, round(fade, 3)) + tuple(round(min(1, max(0, (t - a) / d)), 3) if not (instant and a <= 1.5) else 1 for a, d in windows)
+        if photo:
+            key = key + (f,)
         if key != last_key:
-            im = bg.copy()
+            im = photo_background(look, ep, photo, t, T) if photo else bg.copy()
             ctx = Ctx(im, t, instant=instant)
             ctx.fade = fade
             draw(ctx, look, sc, T, times)
@@ -823,7 +917,10 @@ def still(ep, look, t_global, plans):
         if pl["start"] <= t_global * FPS < pl["start"] + pl["frames"]:
             t = t_global - pl["start"] / FPS
             sc = pl["scene"]
-            im = background(look, ep)
+            photo = scene_photo(ep, sc, look)
+            if photo:
+                sc["_photo"] = True
+            im = photo_background(look, ep, photo, t, pl["frames"] / FPS) if photo else background(look, ep)
             ctx = Ctx(im, t, instant=bool(sc.get("instant")))
             DRAW[sc["type"]](ctx, look, sc, pl["frames"] / FPS, [c[0] for c in pl["clips"]])
             draw_source(ctx, look, ep, sc)

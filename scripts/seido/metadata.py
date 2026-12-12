@@ -33,6 +33,9 @@ def description(ep, chapters):
         lines.append(f"・{s['label']}")
         lines.append(f"  {s['url']}")
     lines.append("")
+    if R.photo_path(ep, "t") or R.photo_path(ep, "s"):
+        lines.append("※映像の中の写真は、AIで作ったイメージです（実際の場所や人物ではありません）。")
+        lines.append("")
     lines.append("このチャンネルでは、AIで世界中の制度を調べてくらべ、日本の制度の穴を指摘していきます。")
     lines.append("特定の人や国を責めるのではなく、制度の作りそのものを問うチャンネルです。")
     lines.append("内容のまちがいに気づいたら、コメントで教えてください。確認して訂正します。")
@@ -45,6 +48,14 @@ def description(ep, chapters):
 def thumb(ep, out):
     W, H = 1280, 720
     im = Image.new("RGBA", (W, H), R.INK + (255,))
+    ph = R.photo_path(ep, "t")
+    if ph:  # 写真を敷き、文字の出る左側を暗くする
+        im = R._photo_cover(str(ph), W, H, 1.0).convert("RGBA")
+        import numpy as np
+        a = np.linspace(0.86, 0.30, W, dtype=np.float32)[None, :].repeat(H, 0)
+        dark = Image.new("RGBA", (W, H), (10, 16, 30, 255))
+        dark.putalpha(Image.fromarray((a * 255).astype(np.uint8), "L"))
+        im.alpha_composite(dark)
     d = ImageDraw.Draw(im)
     d.rectangle((0, H - 16, W, H), fill=R.RED)
     ctx = R.Ctx(im, 99)
@@ -73,12 +84,14 @@ def main():
     chf = outdir / f"{ep['id']}.chapters.json"
     chapters = json.loads(chf.read_text()) if chf.exists() else []
     vertical = ep["size"][0] < ep["size"][1]
+    photo = bool(R.photo_path(ep, "s" if vertical else "t") or (not vertical and R.photo_path(ep, "c1")))
     form = "ショート（縦長）" if vertical else "通常の動画（横長）"
     if not vertical:
         form += f"\nサムネイル：{ep['id']}_thumb.jpg"
     txt = (f"タイトル：\n{ep['meta']['title']}\n\n説明文：\n{description(ep, chapters)}\n\n"
            f"タグ：\n{', '.join(ep['meta'].get('tags', []))}\n\n形式：{form}\n"
-           "アップロード時の設定：「改変または合成されたコンテンツ」は「いいえ」（図表とAIの読み上げ音声のみで、実在の人物や出来事に見える合成映像はないため）\n")
+           + ("アップロード時の設定：「改変または合成されたコンテンツ」は「はい」（AIで作った実写風のイメージ写真を使っているため）\n" if photo
+              else "アップロード時の設定：「改変または合成されたコンテンツ」は「いいえ」（図表とAIの読み上げ音声のみで、実在の人物や出来事に見える合成映像はないため）\n"))
     (outdir / f"{ep['id']}.txt").write_text(txt, encoding="utf-8")
     if ep.get("thumb"):
         thumb(ep, outdir / f"{ep['id']}_thumb.jpg")
