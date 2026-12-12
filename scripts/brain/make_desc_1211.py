@@ -53,6 +53,7 @@ def dur(p):
 
 
 def write(path, title, desc, tags, form):
+    tags = list(dict.fromkeys(tags))
     sep = "\n" if "ショート" in form else "\n\n"
     body = (f"タイトル：\n{title}\n\n説明文：\n{desc}{sep}{TAIL}\n\n" + " ".join("#" + t for t in tags) +
             f"\n\nタグ：\n{', '.join(tags)}\n\n形式：{form}\n{NOTE}\n")
